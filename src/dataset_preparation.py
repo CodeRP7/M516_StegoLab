@@ -29,6 +29,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 from src import config
+from src.encoder import embed_bits, keyed_positions
 
 _MEMBER_PATTERN = re.compile(r"^\d+\.pgm$")
 _THUMBNAIL_SIZE = 32
@@ -254,6 +255,39 @@ def load_splits(subset: str = "main", path: Path = config.SPLITS_CSV) -> pd.Data
     splits = pd.read_csv(path)
     validate_splits(splits)
     return splits[splits["subset"].isin(nesting[subset])].reset_index(drop=True)
+
+
+# --- Stego generation --------------------------------------------------------
+def make_stego(
+    cover: np.ndarray, image_id: int, rate: float, order: str = "random", seed: int = config.SEED
+) -> np.ndarray:
+    """Embed reproducible random bits at ``rate`` bits per pixel.
+
+    Encrypted messages look like random bits, so random bits stand in for them.
+    Real encryption uses fresh randomness and could not be reproduced. Each
+    (seed, image, rate, order) has its own independent bits and positions, and
+    the same inputs always give the same stego image.
+
+    ``order`` is "random" (pixels chosen pseudorandomly, as in the encoder) or
+    "sequential" (pixels filled from the top-left corner).
+    """
+    if not 0 < rate <= 1:
+        raise ValueError(f"The embedding rate must be in (0, 1], got {rate}")
+    if order not in ("random", "sequential"):
+        raise ValueError(f"Unknown embedding order {order!r}")
+
+    def key(purpose: str) -> bytes:
+        return hashlib.sha256(f"{purpose}|{seed}|{image_id}|{rate:.6f}|{order}".encode()).digest()
+
+    count = round(rate * cover.size)
+    bits = np.unpackbits(
+        np.frombuffer(hashlib.shake_256(key("bits")).digest(count // 8 + 1), dtype=np.uint8)
+    )[:count]
+    if order == "random":
+        positions = keyed_positions(key("positions"), cover.size)[:count]
+    else:
+        positions = np.arange(count)
+    return embed_bits(cover, bits, positions)
 
 
 # --- Command line ------------------------------------------------------------
