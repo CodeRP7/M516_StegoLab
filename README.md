@@ -2,7 +2,7 @@
 
 An image steganography and machine-learning steganalysis platform. It hides encrypted messages in images with least significant bit (LSB) embedding, then measures how well classifiers can detect them.
 
-**Status:** Phases 1 to 5 of 7 (dataset, steganography, image quality, features and detection) are complete. The app is not built yet.
+**Status:** Phases 1 to 6 of 7 are complete. The final documentation review is still to come.
 
 ## Setup
 
@@ -13,7 +13,21 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-## Hide and recover a message
+## Web app
+
+```powershell
+.venv\Scripts\python -m streamlit run app/main.py
+```
+
+This opens the app at http://localhost:8501. It has three tabs:
+
+- **Hide** encrypts a message, hides it in an image and offers the result as a PNG.
+- **Recover** shows the message, given the right passphrase.
+- **Check** looks for traces of LSB embedding in a grayscale image and states how reliable the result is. It needs the trained detector (see [Detection](#detection)).
+
+Only this computer can open the app, and it does not save images, messages or passphrases.
+
+## Command line
 
 Both commands ask for a passphrase.
 
@@ -151,7 +165,7 @@ The first takes about 10 minutes and `importance` about 5. The last command trai
 
 - **The gain over one well-designed feature is small**, and it is in ranking, not in accuracy at the default threshold.
 - **One Random Forest trained on all rates** finds 99% of stego images at 0.05 bpp and 33% at 0.01 bpp, with 5.2% false alarms.
-- **It does not detect every form of steganography.** Accuracy falls to about 50% on LSB matching unless a model is trained on it.
+- **It does not detect every form of steganography.** Accuracy falls to about 50% on LSB matching unless a model is trained on it. The app's detector flags only 12% to 18% of such images.
 
 ## Tests
 
@@ -165,6 +179,7 @@ They take about a minute, mostly because the key derivation is deliberately slow
 
 | Path | Contents |
 |---|---|
+| `app/` | Streamlit web app |
 | `src/` | Reusable code |
 | `notebooks/` | Exploration and experiments |
 | `data/metadata/` | Image inventory, near-duplicate pairs and splits |

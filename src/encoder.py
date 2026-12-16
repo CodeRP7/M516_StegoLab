@@ -17,9 +17,11 @@ from __future__ import annotations
 
 import argparse
 import getpass
+import io
 import secrets
 import sys
 from pathlib import Path
+from typing import BinaryIO
 
 import numpy as np
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -38,23 +40,24 @@ LOSSLESS_FORMATS = {".png": "PNG", ".bmp": "BMP", ".pgm": "PPM", ".ppm": "PPM"}
 
 
 # --- Images ------------------------------------------------------------------
-def load_image(path: str | Path, *, stego: bool = False) -> np.ndarray:
-    """Load an 8-bit grayscale or RGB image as a ``uint8`` array.
+def load_image(source: str | Path | BinaryIO, *, stego: bool = False) -> np.ndarray:
+    """Load an 8-bit grayscale or RGB image, from a path or open file, as ``uint8``.
 
     With ``stego=True`` the file must be in a lossless format, because lossy
     compression would already have destroyed any hidden message.
     """
-    path = Path(path)
+    is_path = isinstance(source, (str, Path))
+    name = Path(source).name if is_path else getattr(source, "name", "The image")
     try:
-        with Image.open(path) as image:
+        with Image.open(source) as image:
             if stego and image.format not in LOSSLESS_FORMATS.values():
                 raise InvalidImageError(
-                    f"{path.name} is a {image.format} file. Hidden messages survive only in "
+                    f"{name} is a {image.format} file. Hidden messages survive only in "
                     "lossless PNG, BMP, PGM or PPM files."
                 )
             if image.mode not in ("L", "RGB"):
                 raise InvalidImageError(
-                    f"{path.name} has mode {image.mode}. Only 8-bit grayscale and RGB images "
+                    f"{name} has mode {image.mode}. Only 8-bit grayscale and RGB images "
                     "without transparency are supported."
                 )
             if not stego:  # bake in camera rotation, since metadata is not kept
@@ -62,7 +65,7 @@ def load_image(path: str | Path, *, stego: bool = False) -> np.ndarray:
             return np.array(image)
     except (OSError, ValueError, Image.DecompressionBombError) as error:
         reason = "not a recognised image" if isinstance(error, UnidentifiedImageError) else error
-        raise InvalidImageError(f"Cannot read {path.name}: {reason}") from error
+        raise InvalidImageError(f"Cannot read {name}: {reason}") from error
 
 
 def save_stego(pixels: np.ndarray, path: str | Path) -> None:
@@ -76,6 +79,14 @@ def save_stego(pixels: np.ndarray, path: str | Path) -> None:
         )
     check_pixels(pixels)
     Image.fromarray(pixels).save(path, format=file_format)
+
+
+def to_png(pixels: np.ndarray) -> bytes:
+    """Return the image as PNG file contents."""
+    check_pixels(pixels)
+    buffer = io.BytesIO()
+    Image.fromarray(pixels).save(buffer, format="PNG")
+    return buffer.getvalue()
 
 
 def check_pixels(pixels: np.ndarray) -> None:

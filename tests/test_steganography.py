@@ -1,6 +1,7 @@
 """Tests for hiding and recovering messages, including expected failures."""
 
 import hashlib
+import io
 import os
 import subprocess
 import sys
@@ -12,7 +13,7 @@ from PIL import Image
 from src import config, encoder
 from src.dataset_preparation import load_cover, load_splits, make_stego
 from src.decoder import decode
-from src.encoder import encode, keyed_positions, load_image, max_message_bytes, save_stego
+from src.encoder import encode, keyed_positions, load_image, max_message_bytes, save_stego, to_png
 from src.errors import CapacityError, InvalidImageError, MessageNotFoundError
 
 PASSPHRASE = "correct horse battery staple"
@@ -117,6 +118,11 @@ def test_round_trip_through_lossless_files(tmp_path, shape, suffix):
     path = tmp_path / f"stego{suffix}"
     save_stego(encode(noise(shape), "through a file", PASSPHRASE), path)
     assert decode(load_image(path, stego=True), PASSPHRASE) == "through a file"
+
+
+def test_round_trip_through_memory():
+    stego = encode(noise(), "no file needed", PASSPHRASE)
+    assert decode(load_image(io.BytesIO(to_png(stego)), stego=True), PASSPHRASE) == "no file needed"
 
 
 def test_jpeg_is_refused_for_stego_and_really_destroys_messages(tmp_path):

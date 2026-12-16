@@ -1,0 +1,14 @@
+[server]
+# Only this computer can open the app.
+address = "localhost"
+maxUploadSize = 50
+
+[client]
+# Hides the public "Deploy" button.
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#1b64be"

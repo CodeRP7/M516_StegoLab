@@ -7,6 +7,7 @@ scikit-learn==1.8.0
 scikit-image==0.26.0
 cryptography==51.0.1
 joblib==1.5.3
+streamlit==1.61.1
 matplotlib==3.10.8
 
 # Notebooks and tests
