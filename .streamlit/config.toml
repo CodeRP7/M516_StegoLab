@@ -10,5 +10,32 @@ toolbarMode = "minimal"
 [browser]
 gatherUsageStats = false
 
+# Midnight navy, white and misty navy. app/style.css uses the same values.
 [theme]
-primaryColor = "#1b64be"
+base = "light"
+primaryColor = "#0d1b36"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#e8edf4"
+textColor = "#0d1b36"
+borderColor = "#a9b8cc"
+linkColor = "#2c4a78"
+showWidgetBorder = true
+baseRadius = "0px"
+buttonRadius = "0px"
+font = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+headingFont = "Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif"
+codeFont = "Consolas, Menlo, monospace"
+
+# Problems are dark blocks, everything else is light, so they differ without red or green.
+redColor = "#0d1b36"
+redBackgroundColor = "#0d1b36"
+redTextColor = "#ffffff"
+greenColor = "#2c4a78"
+greenBackgroundColor = "#d5deea"
+greenTextColor = "#0d1b36"
+blueColor = "#2c4a78"
+blueBackgroundColor = "#d5deea"
+blueTextColor = "#0d1b36"
+yellowColor = "#5b7396"
+yellowBackgroundColor = "#e8edf4"
+yellowTextColor = "#0d1b36"

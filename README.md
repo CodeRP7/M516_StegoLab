@@ -31,9 +31,9 @@ python -m venv .venv
 
 This opens the app at http://localhost:8501. It has three tabs:
 
-- **Hide** encrypts a message, hides it in an image and offers the result as a PNG.
+- **Hide** encrypts a message, hides it in an image, maps which pixels changed and offers the result as a PNG.
 - **Recover** shows the message, given the right passphrase.
-- **Check** looks for traces of LSB embedding in a grayscale image and states how reliable the result is. It needs the trained detector (see [Detection](#detection)).
+- **Check** looks for traces of LSB embedding in a grayscale image and shows its last bits. It explains how much weight that image's result deserves, compared with the test images, and how reliable the detector is in general. It needs the trained detector (see [Detection](#detection)).
 
 Only this computer can open the app, and it does not save images, messages or passphrases.
 

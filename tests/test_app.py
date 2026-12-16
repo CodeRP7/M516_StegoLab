@@ -112,15 +112,31 @@ def test_check_flags_stego_and_states_its_limits():
     assert "does not prove" in text(flagged.markdown)
     estimate = int(flagged.metric[0].value.split()[1].replace(",", ""))
     assert estimate == pytest.approx(10_048, rel=0.1)
+    notes = text(flagged.markdown)
+    assert "vote for hidden data" in notes and "clean test images scored this high" in notes
     clean = launch("check", to_png(scene()))
     assert not clean.error and "No traces" in text(clean.info)
+    assert "test images with hidden data scored this low" in text(clean.markdown)
+
+
+def test_small_messages_dominate_the_misses():
+    """The app says almost every missed test image held 655 bytes or less (0.02 bpp)."""
+    scores = pd.read_csv(config.RESULTS_DIR / "detection_test.csv.gz").query(
+        "model == 'Random Forest' and features == 'all' and trained_on == 'replacement' "
+        "and train_rate == 0 and method == 'replacement'"
+    )
+    missed = scores[scores["score"] <= 0]
+    assert (missed["rate"] <= 0.02).mean() > 0.95
 
 
 @pytest.mark.skipif(not DETECTOR_PATH.is_file(), reason="detector not trained")
 def test_check_refuses_unsupported_images():
     assert "Only grayscale" in text(launch("check", to_png(np.dstack([scene()] * 3))).error)
     assert "too small" in text(launch("check", to_png(scene((32, 32)))).error)
-    assert "only on 512" in text(launch("check", to_png(scene((256, 256)))).warning)
+    assert "only on 512" in text(launch("check", to_png(scene((256, 256)))).markdown)
+    dark = scene()
+    dark[:128] = 0
+    assert "26% of its pixels are pure black or white" in text(launch("check", to_png(dark)).markdown)
 
 
 def test_displayed_performance_matches_the_test_results():
@@ -135,4 +151,12 @@ def test_displayed_performance_matches_the_test_results():
     assert shown_false_alarms == pytest.approx(flagged["none", 0.0])
     assert all(share == pytest.approx(flagged["replacement", rate]) for rate, share in shown.items())
     matching = ast.literal_eval(re.search(r"MATCHING_RATES = (\{.*\})", source)[1])
+    inventory = pd.read_csv(config.INVENTORY_CSV)
+    saturated = set(inventory.loc[inventory["frac_black"] + inventory["frac_white"] >= 0.01, "image_id"])
+    covers = rows[rows["label"] == 0]
+    marked = covers["image_id"].isin(saturated)
+    shown = re.search(r"SATURATED_FALSE_ALARMS, OTHER_FALSE_ALARMS = (\d+) / (\d+), (\d+) / (\d+)", source)
+    numbers = [int(value) for value in shown.groups()]
+    assert numbers == [(covers[marked]["score"] > 0).sum(), marked.sum(),
+                       (covers[~marked]["score"] > 0).sum(), (~marked).sum()]
     assert all(share == pytest.approx(flagged["matching", rate]) for rate, share in matching.items())
