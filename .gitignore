@@ -10,4 +10,7 @@ data/stego/*
 data/download/
 data/features/
 models/*
+
+# Reports are kept private
+docs/
 !.gitkeep
