@@ -178,7 +178,9 @@ def _test_conditions(features: str, trained_on: str, train_rate: float) -> list[
     else:  # also score at other rates, to see how well the model transfers
         rates = config.DETECTION_RATES
     conditions = [("replacement", rate) for rate in rates]
-    if train_rate in config.MATCHING_RATES:
+    if train_rate == MIXED:
+        conditions += [("matching", rate) for rate in config.MATCHING_RATES]
+    elif train_rate in config.MATCHING_RATES:
         conditions.append(("matching", train_rate))
     return conditions
 
