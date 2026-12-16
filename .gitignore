@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Images and models are rebuilt from code; the CSV metadata is versioned.
+data/cover/*
+data/stego/*
+data/download/
+models/*
+!.gitkeep
