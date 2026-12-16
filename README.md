@@ -2,7 +2,7 @@
 
 An image steganography and machine-learning steganalysis platform. It hides encrypted messages in images with least significant bit (LSB) embedding, then measures how well classifiers can detect them.
 
-**Status:** Phases 1 to 4 of 7 (dataset, steganography, image quality and features) are complete. Trained detection models and the app are not built yet.
+**Status:** Phases 1 to 5 of 7 (dataset, steganography, image quality, features and detection) are complete. The app is not built yet.
 
 ## Setup
 
@@ -108,9 +108,11 @@ MSE matches the theoretical value of rate ÷ 2. SSIM falls most in smooth and ve
 
 ```powershell
 .venv\Scripts\python -m src.feature_extraction train
+.venv\Scripts\python -m src.feature_extraction val
+.venv\Scripts\python -m src.feature_extraction test
 ```
 
-This takes about six minutes and writes `data/features/main_train.csv`, which is not versioned because it can be rebuilt exactly. Notebook 03 needs it.
+Together these take about 25 minutes. The tables go to `data/features/`, which is not versioned because they can be rebuilt. Notebook 03 needs the training table.
 
 Each image is described by 30 features in five groups: intensity, histogram, pixel pairs, local variance and prediction residuals. Three of them are published detectors that estimate the embedding rate: RS analysis (Fridrich, Goljan and Du, 2001), sample pairs (Dumitrescu, Wu and Wang, 2003) and weighted stego (Fridrich and Goljan, 2004).
 
@@ -124,7 +126,32 @@ Each image is described by 30 features in five groups: intensity, histogram, pix
 | Pair gap relative to shifted pairs | 0.61 | 0.71 | 0.94 | 1.00 |
 | Mean brightness | 0.50 | 0.50 | 0.50 | 0.50 |
 
-These are exploratory training-set figures, not final detection results. The three detectors target LSB replacement only.
+These are exploratory training-set figures. The three detectors target LSB replacement only.
+
+## Detection
+
+```powershell
+.venv\Scripts\python -m src.experiments detection_models
+.venv\Scripts\python -m src.experiments detection_val
+.venv\Scripts\python -m src.experiments importance
+.venv\Scripts\python -m src.experiments detection_test
+.venv\Scripts\python -m src.detector
+```
+
+The first takes about 10 minutes and `importance` about 5. The last command trains and saves the detector for the app. Models are tuned by cross-validation on training images, with scenes kept whole. Only `detection_test` reads test images.
+
+**Test ROC-AUC, trained and tested at the same rate, 400 covers and 400 stego images** ([notebook 04](notebooks/04_model_evaluation.ipynb))
+
+| Model | 0.01 bpp | 0.02 bpp | 0.05 bpp | 0.1 bpp and above |
+|---|---|---|---|---|
+| Random Forest | 0.824 | 0.950 | 0.997 | 1.00 |
+| SVM | 0.811 | 0.937 | 0.993 | 1.00 |
+| Logistic Regression | 0.776 | 0.917 | 0.991 | 1.00 |
+| Best single feature | 0.779 | 0.908 | 0.987 | 1.00 |
+
+- **The gain over one well-designed feature is small**, and it is in ranking, not in accuracy at the default threshold.
+- **One Random Forest trained on all rates** finds 99% of stego images at 0.05 bpp and 33% at 0.01 bpp, with 5.2% false alarms.
+- **It does not detect every form of steganography.** Accuracy falls to about 50% on LSB matching unless a model is trained on it.
 
 ## Tests
 
