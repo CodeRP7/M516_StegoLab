@@ -1,0 +1,701 @@
+image_id,message,edit,recovered,lsbs_flipped
+7,short,None (saved as PNG),True,0
+7,short,One random pixel changed by 1,True,3.8146973e-06
+7,short,Brightened by 1 level,False,0.99033737
+7,short,One row cropped,False,
+7,short,"Halved in size, then restored",False,0.47954178
+7,short,"Saved as JPEG, quality 100",False,0.092544556
+7,short,"Saved as JPEG, quality 90",False,0.48228836
+7,full,None (saved as PNG),True,0
+7,full,One random pixel changed by 1,False,3.8146973e-06
+7,full,Brightened by 1 level,False,0.99291611
+7,full,One row cropped,False,
+7,full,"Halved in size, then restored",False,0.49533844
+7,full,"Saved as JPEG, quality 100",False,0.092475891
+7,full,"Saved as JPEG, quality 90",False,0.49569702
+14,short,None (saved as PNG),True,0
+14,short,One random pixel changed by 1,True,3.8146973e-06
+14,short,Brightened by 1 level,False,1
+14,short,One row cropped,False,
+14,short,"Halved in size, then restored",False,0.45794296
+14,short,"Saved as JPEG, quality 100",False,0.091609955
+14,short,"Saved as JPEG, quality 90",False,0.45746994
+14,full,None (saved as PNG),True,0
+14,full,One random pixel changed by 1,False,3.8146973e-06
+14,full,Brightened by 1 level,False,0.99992752
+14,full,One row cropped,False,
+14,full,"Halved in size, then restored",False,0.49213409
+14,full,"Saved as JPEG, quality 100",False,0.092445374
+14,full,"Saved as JPEG, quality 90",False,0.49477386
+24,short,None (saved as PNG),True,0
+24,short,One random pixel changed by 1,True,3.8146973e-06
+24,short,Brightened by 1 level,False,0.99998856
+24,short,One row cropped,False,
+24,short,"Halved in size, then restored",False,0.44744873
+24,short,"Saved as JPEG, quality 100",False,0.092220306
+24,short,"Saved as JPEG, quality 90",False,0.45684433
+24,full,None (saved as PNG),True,0
+24,full,One random pixel changed by 1,False,3.8146973e-06
+24,full,Brightened by 1 level,False,0.99999237
+24,full,One row cropped,False,
+24,full,"Halved in size, then restored",False,0.48566818
+24,full,"Saved as JPEG, quality 100",False,0.092685699
+24,full,"Saved as JPEG, quality 90",False,0.49324036
+40,short,None (saved as PNG),True,0
+40,short,One random pixel changed by 1,True,3.8146973e-06
+40,short,Brightened by 1 level,False,1
+40,short,One row cropped,False,
+40,short,"Halved in size, then restored",False,0.43412399
+40,short,"Saved as JPEG, quality 100",False,0.091209412
+40,short,"Saved as JPEG, quality 90",False,0.44408417
+40,full,None (saved as PNG),True,0
+40,full,One random pixel changed by 1,False,3.8146973e-06
+40,full,Brightened by 1 level,False,1
+40,full,One row cropped,False,
+40,full,"Halved in size, then restored",False,0.48191071
+40,full,"Saved as JPEG, quality 100",False,0.091907501
+40,full,"Saved as JPEG, quality 90",False,0.48983002
+44,short,None (saved as PNG),True,0
+44,short,One random pixel changed by 1,True,3.8146973e-06
+44,short,Brightened by 1 level,False,0.99990463
+44,short,One row cropped,False,
+44,short,"Halved in size, then restored",False,0.42943192
+44,short,"Saved as JPEG, quality 100",False,0.09210968
+44,short,"Saved as JPEG, quality 90",False,0.43797684
+44,full,None (saved as PNG),True,0
+44,full,One random pixel changed by 1,False,3.8146973e-06
+44,full,Brightened by 1 level,False,0.99990845
+44,full,One row cropped,False,
+44,full,"Halved in size, then restored",False,0.48126984
+44,full,"Saved as JPEG, quality 100",False,0.092132568
+44,full,"Saved as JPEG, quality 90",False,0.48753738
+48,short,None (saved as PNG),True,0
+48,short,One random pixel changed by 1,True,3.8146973e-06
+48,short,Brightened by 1 level,False,0.99745941
+48,short,One row cropped,False,
+48,short,"Halved in size, then restored",False,0.48999786
+48,short,"Saved as JPEG, quality 100",False,0.092330933
+48,short,"Saved as JPEG, quality 90",False,0.49160004
+48,full,None (saved as PNG),True,0
+48,full,One random pixel changed by 1,False,3.8146973e-06
+48,full,Brightened by 1 level,False,0.99406433
+48,full,One row cropped,False,
+48,full,"Halved in size, then restored",False,0.49840927
+48,full,"Saved as JPEG, quality 100",False,0.091957092
+48,full,"Saved as JPEG, quality 90",False,0.49900818
+51,short,None (saved as PNG),True,0
+51,short,One random pixel changed by 1,True,3.8146973e-06
+51,short,Brightened by 1 level,False,1
+51,short,One row cropped,False,
+51,short,"Halved in size, then restored",False,0.44616699
+51,short,"Saved as JPEG, quality 100",False,0.091152191
+51,short,"Saved as JPEG, quality 90",False,0.44470215
+51,full,None (saved as PNG),True,0
+51,full,One random pixel changed by 1,False,3.8146973e-06
+51,full,Brightened by 1 level,False,1
+51,full,One row cropped,False,
+51,full,"Halved in size, then restored",False,0.48723221
+51,full,"Saved as JPEG, quality 100",False,0.092987061
+51,full,"Saved as JPEG, quality 90",False,0.49130249
+59,short,None (saved as PNG),True,0
+59,short,One random pixel changed by 1,True,3.8146973e-06
+59,short,Brightened by 1 level,False,0.99692917
+59,short,One row cropped,False,
+59,short,"Halved in size, then restored",False,0.44783783
+59,short,"Saved as JPEG, quality 100",False,0.091743469
+59,short,"Saved as JPEG, quality 90",False,0.44639206
+59,full,None (saved as PNG),True,0
+59,full,One random pixel changed by 1,False,3.8146973e-06
+59,full,Brightened by 1 level,False,0.99789429
+59,full,One row cropped,False,
+59,full,"Halved in size, then restored",False,0.4854126
+59,full,"Saved as JPEG, quality 100",False,0.093025208
+59,full,"Saved as JPEG, quality 90",False,0.48998642
+70,short,None (saved as PNG),True,0
+70,short,One random pixel changed by 1,True,3.8146973e-06
+70,short,Brightened by 1 level,False,0.99996185
+70,short,One row cropped,False,
+70,short,"Halved in size, then restored",False,0.44920731
+70,short,"Saved as JPEG, quality 100",False,0.091560364
+70,short,"Saved as JPEG, quality 90",False,0.45385361
+70,full,None (saved as PNG),True,0
+70,full,One random pixel changed by 1,False,3.8146973e-06
+70,full,Brightened by 1 level,False,0.99998093
+70,full,One row cropped,False,
+70,full,"Halved in size, then restored",False,0.48737335
+70,full,"Saved as JPEG, quality 100",False,0.092113495
+70,full,"Saved as JPEG, quality 90",False,0.49302292
+71,short,None (saved as PNG),True,0
+71,short,One random pixel changed by 1,True,3.8146973e-06
+71,short,Brightened by 1 level,False,1
+71,short,One row cropped,False,
+71,short,"Halved in size, then restored",False,0.46839142
+71,short,"Saved as JPEG, quality 100",False,0.092086792
+71,short,"Saved as JPEG, quality 90",False,0.46250916
+71,full,None (saved as PNG),True,0
+71,full,One random pixel changed by 1,False,3.8146973e-06
+71,full,Brightened by 1 level,False,1
+71,full,One row cropped,False,
+71,full,"Halved in size, then restored",False,0.49230957
+71,full,"Saved as JPEG, quality 100",False,0.093341827
+71,full,"Saved as JPEG, quality 90",False,0.4985733
+83,short,None (saved as PNG),True,0
+83,short,One random pixel changed by 1,True,3.8146973e-06
+83,short,Brightened by 1 level,False,0.98453903
+83,short,One row cropped,False,
+83,short,"Halved in size, then restored",False,0.46979141
+83,short,"Saved as JPEG, quality 100",False,0.091106415
+83,short,"Saved as JPEG, quality 90",False,0.4757843
+83,full,None (saved as PNG),True,0
+83,full,One random pixel changed by 1,False,3.8146973e-06
+83,full,Brightened by 1 level,False,0.99102402
+83,full,One row cropped,False,
+83,full,"Halved in size, then restored",False,0.49013519
+83,full,"Saved as JPEG, quality 100",False,0.091690063
+83,full,"Saved as JPEG, quality 90",False,0.49602127
+97,short,None (saved as PNG),True,0
+97,short,One random pixel changed by 1,True,3.8146973e-06
+97,short,Brightened by 1 level,False,0.9966011
+97,short,One row cropped,False,
+97,short,"Halved in size, then restored",False,0.47718048
+97,short,"Saved as JPEG, quality 100",False,0.092266083
+97,short,"Saved as JPEG, quality 90",False,0.48371124
+97,full,None (saved as PNG),True,0
+97,full,One random pixel changed by 1,False,3.8146973e-06
+97,full,Brightened by 1 level,False,0.99753571
+97,full,One row cropped,False,
+97,full,"Halved in size, then restored",False,0.49470901
+97,full,"Saved as JPEG, quality 100",False,0.091693878
+97,full,"Saved as JPEG, quality 90",False,0.49446869
+99,short,None (saved as PNG),True,0
+99,short,One random pixel changed by 1,True,3.8146973e-06
+99,short,Brightened by 1 level,False,0.99968338
+99,short,One row cropped,False,
+99,short,"Halved in size, then restored",False,0.47608566
+99,short,"Saved as JPEG, quality 100",False,0.092124939
+99,short,"Saved as JPEG, quality 90",False,0.48293686
+99,full,None (saved as PNG),True,0
+99,full,One random pixel changed by 1,False,3.8146973e-06
+99,full,Brightened by 1 level,False,0.99978638
+99,full,One row cropped,False,
+99,full,"Halved in size, then restored",False,0.49330521
+99,full,"Saved as JPEG, quality 100",False,0.092247009
+99,full,"Saved as JPEG, quality 90",False,0.49685287
+105,short,None (saved as PNG),True,0
+105,short,One random pixel changed by 1,True,3.8146973e-06
+105,short,Brightened by 1 level,False,1
+105,short,One row cropped,False,
+105,short,"Halved in size, then restored",False,0.48099899
+105,short,"Saved as JPEG, quality 100",False,0.091751099
+105,short,"Saved as JPEG, quality 90",False,0.48309326
+105,full,None (saved as PNG),True,0
+105,full,One random pixel changed by 1,False,3.8146973e-06
+105,full,Brightened by 1 level,False,1
+105,full,One row cropped,False,
+105,full,"Halved in size, then restored",False,0.49650574
+105,full,"Saved as JPEG, quality 100",False,0.092868805
+105,full,"Saved as JPEG, quality 90",False,0.49660492
+125,short,None (saved as PNG),True,0
+125,short,One random pixel changed by 1,True,3.8146973e-06
+125,short,Brightened by 1 level,False,0.99910736
+125,short,One row cropped,False,
+125,short,"Halved in size, then restored",False,0.47347641
+125,short,"Saved as JPEG, quality 100",False,0.091617584
+125,short,"Saved as JPEG, quality 90",False,0.47506332
+125,full,None (saved as PNG),True,0
+125,full,One random pixel changed by 1,False,3.8146973e-06
+125,full,Brightened by 1 level,False,0.99917984
+125,full,One row cropped,False,
+125,full,"Halved in size, then restored",False,0.4949379
+125,full,"Saved as JPEG, quality 100",False,0.092029572
+125,full,"Saved as JPEG, quality 90",False,0.49755096
+137,short,None (saved as PNG),True,0
+137,short,One random pixel changed by 1,True,3.8146973e-06
+137,short,Brightened by 1 level,False,0.99912262
+137,short,One row cropped,False,
+137,short,"Halved in size, then restored",False,0.47336197
+137,short,"Saved as JPEG, quality 100",False,0.092437744
+137,short,"Saved as JPEG, quality 90",False,0.47839737
+137,full,None (saved as PNG),True,0
+137,full,One random pixel changed by 1,False,3.8146973e-06
+137,full,Brightened by 1 level,False,0.99934387
+137,full,One row cropped,False,
+137,full,"Halved in size, then restored",False,0.49530411
+137,full,"Saved as JPEG, quality 100",False,0.092102051
+137,full,"Saved as JPEG, quality 90",False,0.49686813
+146,short,None (saved as PNG),True,0
+146,short,One random pixel changed by 1,True,3.8146973e-06
+146,short,Brightened by 1 level,False,1
+146,short,One row cropped,False,
+146,short,"Halved in size, then restored",False,0.46504593
+146,short,"Saved as JPEG, quality 100",False,0.091377258
+146,short,"Saved as JPEG, quality 90",False,0.46554947
+146,full,None (saved as PNG),True,0
+146,full,One random pixel changed by 1,False,3.8146973e-06
+146,full,Brightened by 1 level,False,1
+146,full,One row cropped,False,
+146,full,"Halved in size, then restored",False,0.49232101
+146,full,"Saved as JPEG, quality 100",False,0.093170166
+146,full,"Saved as JPEG, quality 90",False,0.4946022
+149,short,None (saved as PNG),True,0
+149,short,One random pixel changed by 1,True,3.8146973e-06
+149,short,Brightened by 1 level,False,0.99757767
+149,short,One row cropped,False,
+149,short,"Halved in size, then restored",False,0.49418259
+149,short,"Saved as JPEG, quality 100",False,0.092380524
+149,short,"Saved as JPEG, quality 90",False,0.49764633
+149,full,None (saved as PNG),True,0
+149,full,One random pixel changed by 1,False,3.8146973e-06
+149,full,Brightened by 1 level,False,0.99842072
+149,full,One row cropped,False,
+149,full,"Halved in size, then restored",False,0.49884415
+149,full,"Saved as JPEG, quality 100",False,0.093143463
+149,full,"Saved as JPEG, quality 90",False,0.4980545
+151,short,None (saved as PNG),True,0
+151,short,One random pixel changed by 1,True,3.8146973e-06
+151,short,Brightened by 1 level,False,0.99999619
+151,short,One row cropped,False,
+151,short,"Halved in size, then restored",False,0.43166351
+151,short,"Saved as JPEG, quality 100",False,0.090843201
+151,short,"Saved as JPEG, quality 90",False,0.43563843
+151,full,None (saved as PNG),True,0
+151,full,One random pixel changed by 1,False,3.8146973e-06
+151,full,Brightened by 1 level,False,0.99999619
+151,full,One row cropped,False,
+151,full,"Halved in size, then restored",False,0.48791504
+151,full,"Saved as JPEG, quality 100",False,0.093082428
+151,full,"Saved as JPEG, quality 90",False,0.49281693
+157,short,None (saved as PNG),True,0
+157,short,One random pixel changed by 1,True,3.8146973e-06
+157,short,Brightened by 1 level,False,1
+157,short,One row cropped,False,
+157,short,"Halved in size, then restored",False,0.44864655
+157,short,"Saved as JPEG, quality 100",False,0.0909729
+157,short,"Saved as JPEG, quality 90",False,0.45085144
+157,full,None (saved as PNG),True,0
+157,full,One random pixel changed by 1,False,3.8146973e-06
+157,full,Brightened by 1 level,False,1
+157,full,One row cropped,False,
+157,full,"Halved in size, then restored",False,0.48834229
+157,full,"Saved as JPEG, quality 100",False,0.092964172
+157,full,"Saved as JPEG, quality 90",False,0.49204636
+160,short,None (saved as PNG),True,0
+160,short,One random pixel changed by 1,True,3.8146973e-06
+160,short,Brightened by 1 level,False,0.98998642
+160,short,One row cropped,False,
+160,short,"Halved in size, then restored",False,0.40566635
+160,short,"Saved as JPEG, quality 100",False,0.090602875
+160,short,"Saved as JPEG, quality 90",False,0.40711975
+160,full,None (saved as PNG),True,0
+160,full,One random pixel changed by 1,False,3.8146973e-06
+160,full,Brightened by 1 level,False,0.9938736
+160,full,One row cropped,False,
+160,full,"Halved in size, then restored",False,0.47637177
+160,full,"Saved as JPEG, quality 100",False,0.092430115
+160,full,"Saved as JPEG, quality 90",False,0.48720169
+161,short,None (saved as PNG),True,0
+161,short,One random pixel changed by 1,True,3.8146973e-06
+161,short,Brightened by 1 level,False,0.99819565
+161,short,One row cropped,False,
+161,short,"Halved in size, then restored",False,0.47089005
+161,short,"Saved as JPEG, quality 100",False,0.091754913
+161,short,"Saved as JPEG, quality 90",False,0.4761467
+161,full,None (saved as PNG),True,0
+161,full,One random pixel changed by 1,False,3.8146973e-06
+161,full,Brightened by 1 level,False,0.99846268
+161,full,One row cropped,False,
+161,full,"Halved in size, then restored",False,0.4932785
+161,full,"Saved as JPEG, quality 100",False,0.092544556
+161,full,"Saved as JPEG, quality 90",False,0.49652481
+175,short,None (saved as PNG),True,0
+175,short,One random pixel changed by 1,True,3.8146973e-06
+175,short,Brightened by 1 level,False,0.99999619
+175,short,One row cropped,False,
+175,short,"Halved in size, then restored",False,0.458992
+175,short,"Saved as JPEG, quality 100",False,0.09292984
+175,short,"Saved as JPEG, quality 90",False,0.4563446
+175,full,None (saved as PNG),True,0
+175,full,One random pixel changed by 1,False,3.8146973e-06
+175,full,Brightened by 1 level,False,0.99999619
+175,full,One row cropped,False,
+175,full,"Halved in size, then restored",False,0.49014664
+175,full,"Saved as JPEG, quality 100",False,0.094413757
+175,full,"Saved as JPEG, quality 90",False,0.49639511
+202,short,None (saved as PNG),True,0
+202,short,One random pixel changed by 1,True,3.8146973e-06
+202,short,Brightened by 1 level,False,0.99586105
+202,short,One row cropped,False,
+202,short,"Halved in size, then restored",False,0.49563217
+202,short,"Saved as JPEG, quality 100",False,0.092689514
+202,short,"Saved as JPEG, quality 90",False,0.49586105
+202,full,None (saved as PNG),True,0
+202,full,One random pixel changed by 1,False,3.8146973e-06
+202,full,Brightened by 1 level,False,0.99697495
+202,full,One row cropped,False,
+202,full,"Halved in size, then restored",False,0.49795151
+202,full,"Saved as JPEG, quality 100",False,0.092811584
+202,full,"Saved as JPEG, quality 90",False,0.49913025
+209,short,None (saved as PNG),True,0
+209,short,One random pixel changed by 1,True,3.8146973e-06
+209,short,Brightened by 1 level,False,0.99982834
+209,short,One row cropped,False,
+209,short,"Halved in size, then restored",False,0.49232101
+209,short,"Saved as JPEG, quality 100",False,0.092739105
+209,short,"Saved as JPEG, quality 90",False,0.49498367
+209,full,None (saved as PNG),True,0
+209,full,One random pixel changed by 1,False,3.8146973e-06
+209,full,Brightened by 1 level,False,0.99989319
+209,full,One row cropped,False,
+209,full,"Halved in size, then restored",False,0.49942398
+209,full,"Saved as JPEG, quality 100",False,0.092964172
+209,full,"Saved as JPEG, quality 90",False,0.49884796
+220,short,None (saved as PNG),True,0
+220,short,One random pixel changed by 1,True,3.8146973e-06
+220,short,Brightened by 1 level,False,1
+220,short,One row cropped,False,
+220,short,"Halved in size, then restored",False,0.41285324
+220,short,"Saved as JPEG, quality 100",False,0.090831757
+220,short,"Saved as JPEG, quality 90",False,0.42321777
+220,full,None (saved as PNG),True,0
+220,full,One random pixel changed by 1,False,3.8146973e-06
+220,full,Brightened by 1 level,False,1
+220,full,One row cropped,False,
+220,full,"Halved in size, then restored",False,0.47819138
+220,full,"Saved as JPEG, quality 100",False,0.09305191
+220,full,"Saved as JPEG, quality 90",False,0.48600769
+226,short,None (saved as PNG),True,0
+226,short,One random pixel changed by 1,True,3.8146973e-06
+226,short,Brightened by 1 level,False,0.96336746
+226,short,One row cropped,False,
+226,short,"Halved in size, then restored",False,0.45316696
+226,short,"Saved as JPEG, quality 100",False,0.089893341
+226,short,"Saved as JPEG, quality 90",False,0.45989609
+226,full,None (saved as PNG),True,0
+226,full,One random pixel changed by 1,False,3.8146973e-06
+226,full,Brightened by 1 level,False,0.97748947
+226,full,One row cropped,False,
+226,full,"Halved in size, then restored",False,0.49056625
+226,full,"Saved as JPEG, quality 100",False,0.090648651
+226,full,"Saved as JPEG, quality 90",False,0.49358749
+233,short,None (saved as PNG),True,0
+233,short,One random pixel changed by 1,True,3.8146973e-06
+233,short,Brightened by 1 level,False,1
+233,short,One row cropped,False,
+233,short,"Halved in size, then restored",False,0.44745636
+233,short,"Saved as JPEG, quality 100",False,0.092834473
+233,short,"Saved as JPEG, quality 90",False,0.4577713
+233,full,None (saved as PNG),True,0
+233,full,One random pixel changed by 1,False,3.8146973e-06
+233,full,Brightened by 1 level,False,1
+233,full,One row cropped,False,
+233,full,"Halved in size, then restored",False,0.48577118
+233,full,"Saved as JPEG, quality 100",False,0.093315125
+233,full,"Saved as JPEG, quality 90",False,0.49181747
+235,short,None (saved as PNG),True,0
+235,short,One random pixel changed by 1,True,3.8146973e-06
+235,short,Brightened by 1 level,False,0.99999237
+235,short,One row cropped,False,
+235,short,"Halved in size, then restored",False,0.47180939
+235,short,"Saved as JPEG, quality 100",False,0.091133118
+235,short,"Saved as JPEG, quality 90",False,0.47492599
+235,full,None (saved as PNG),True,0
+235,full,One random pixel changed by 1,False,3.8146973e-06
+235,full,Brightened by 1 level,False,0.99998856
+235,full,One row cropped,False,
+235,full,"Halved in size, then restored",False,0.49509048
+235,full,"Saved as JPEG, quality 100",False,0.091938019
+235,full,"Saved as JPEG, quality 90",False,0.49784088
+238,short,None (saved as PNG),True,0
+238,short,One random pixel changed by 1,True,3.8146973e-06
+238,short,Brightened by 1 level,False,0.99993134
+238,short,One row cropped,False,
+238,short,"Halved in size, then restored",False,0.46265411
+238,short,"Saved as JPEG, quality 100",False,0.092113495
+238,short,"Saved as JPEG, quality 90",False,0.46428299
+238,full,None (saved as PNG),True,0
+238,full,One random pixel changed by 1,False,3.8146973e-06
+238,full,Brightened by 1 level,False,0.99995422
+238,full,One row cropped,False,
+238,full,"Halved in size, then restored",False,0.4913063
+238,full,"Saved as JPEG, quality 100",False,0.09261322
+238,full,"Saved as JPEG, quality 90",False,0.49349213
+245,short,None (saved as PNG),True,0
+245,short,One random pixel changed by 1,True,3.8146973e-06
+245,short,Brightened by 1 level,False,0.95718765
+245,short,One row cropped,False,
+245,short,"Halved in size, then restored",False,0.47549057
+245,short,"Saved as JPEG, quality 100",False,0.08757782
+245,short,"Saved as JPEG, quality 90",False,0.47854996
+245,full,None (saved as PNG),True,0
+245,full,One random pixel changed by 1,False,3.8146973e-06
+245,full,Brightened by 1 level,False,0.9782486
+245,full,One row cropped,False,
+245,full,"Halved in size, then restored",False,0.49389267
+245,full,"Saved as JPEG, quality 100",False,0.091640472
+245,full,"Saved as JPEG, quality 90",False,0.49663162
+250,short,None (saved as PNG),True,0
+250,short,One random pixel changed by 1,True,3.8146973e-06
+250,short,Brightened by 1 level,False,0.99404907
+250,short,One row cropped,False,
+250,short,"Halved in size, then restored",False,0.45821762
+250,short,"Saved as JPEG, quality 100",False,0.091320038
+250,short,"Saved as JPEG, quality 90",False,0.46426392
+250,full,None (saved as PNG),True,0
+250,full,One random pixel changed by 1,False,3.8146973e-06
+250,full,Brightened by 1 level,False,0.99627304
+250,full,One row cropped,False,
+250,full,"Halved in size, then restored",False,0.4869957
+250,full,"Saved as JPEG, quality 100",False,0.093227386
+250,full,"Saved as JPEG, quality 90",False,0.4955101
+251,short,None (saved as PNG),True,0
+251,short,One random pixel changed by 1,True,3.8146973e-06
+251,short,Brightened by 1 level,False,0.99826431
+251,short,One row cropped,False,
+251,short,"Halved in size, then restored",False,0.45667648
+251,short,"Saved as JPEG, quality 100",False,0.092250824
+251,short,"Saved as JPEG, quality 90",False,0.46351242
+251,full,None (saved as PNG),True,0
+251,full,One random pixel changed by 1,False,3.8146973e-06
+251,full,Brightened by 1 level,False,0.99879837
+251,full,One row cropped,False,
+251,full,"Halved in size, then restored",False,0.48719788
+251,full,"Saved as JPEG, quality 100",False,0.092456818
+251,full,"Saved as JPEG, quality 90",False,0.49123383
+254,short,None (saved as PNG),True,0
+254,short,One random pixel changed by 1,True,3.8146973e-06
+254,short,Brightened by 1 level,False,0.91221237
+254,short,One row cropped,False,
+254,short,"Halved in size, then restored",False,0.45274353
+254,short,"Saved as JPEG, quality 100",False,0.084812164
+254,short,"Saved as JPEG, quality 90",False,0.45743179
+254,full,None (saved as PNG),True,0
+254,full,One random pixel changed by 1,False,3.8146973e-06
+254,full,Brightened by 1 level,False,0.95342255
+254,full,One row cropped,False,
+254,full,"Halved in size, then restored",False,0.48743439
+254,full,"Saved as JPEG, quality 100",False,0.08946991
+254,full,"Saved as JPEG, quality 90",False,0.49274063
+255,short,None (saved as PNG),True,0
+255,short,One random pixel changed by 1,True,3.8146973e-06
+255,short,Brightened by 1 level,False,0.99821091
+255,short,One row cropped,False,
+255,short,"Halved in size, then restored",False,0.46369934
+255,short,"Saved as JPEG, quality 100",False,0.093143463
+255,short,"Saved as JPEG, quality 90",False,0.46366501
+255,full,None (saved as PNG),True,0
+255,full,One random pixel changed by 1,False,3.8146973e-06
+255,full,Brightened by 1 level,False,0.997715
+255,full,One row cropped,False,
+255,full,"Halved in size, then restored",False,0.49337769
+255,full,"Saved as JPEG, quality 100",False,0.091999054
+255,full,"Saved as JPEG, quality 90",False,0.49533844
+263,short,None (saved as PNG),True,0
+263,short,One random pixel changed by 1,True,3.8146973e-06
+263,short,Brightened by 1 level,False,0.99703598
+263,short,One row cropped,False,
+263,short,"Halved in size, then restored",False,0.49316788
+263,short,"Saved as JPEG, quality 100",False,0.091629028
+263,short,"Saved as JPEG, quality 90",False,0.49289322
+263,full,None (saved as PNG),True,0
+263,full,One random pixel changed by 1,False,3.8146973e-06
+263,full,Brightened by 1 level,False,0.99802017
+263,full,One row cropped,False,
+263,full,"Halved in size, then restored",False,0.49811554
+263,full,"Saved as JPEG, quality 100",False,0.091876984
+263,full,"Saved as JPEG, quality 90",False,0.49853516
+278,short,None (saved as PNG),True,0
+278,short,One random pixel changed by 1,True,3.8146973e-06
+278,short,Brightened by 1 level,False,0.9992218
+278,short,One row cropped,False,
+278,short,"Halved in size, then restored",False,0.48755264
+278,short,"Saved as JPEG, quality 100",False,0.092346191
+278,short,"Saved as JPEG, quality 90",False,0.48752213
+278,full,None (saved as PNG),True,0
+278,full,One random pixel changed by 1,False,3.8146973e-06
+278,full,Brightened by 1 level,False,0.99952316
+278,full,One row cropped,False,
+278,full,"Halved in size, then restored",False,0.49774933
+278,full,"Saved as JPEG, quality 100",False,0.092823029
+278,full,"Saved as JPEG, quality 90",False,0.49860382
+289,short,None (saved as PNG),True,0
+289,short,One random pixel changed by 1,True,3.8146973e-06
+289,short,Brightened by 1 level,False,0.99999619
+289,short,One row cropped,False,
+289,short,"Halved in size, then restored",False,0.46346664
+289,short,"Saved as JPEG, quality 100",False,0.091533661
+289,short,"Saved as JPEG, quality 90",False,0.46681595
+289,full,None (saved as PNG),True,0
+289,full,One random pixel changed by 1,False,3.8146973e-06
+289,full,Brightened by 1 level,False,1
+289,full,One row cropped,False,
+289,full,"Halved in size, then restored",False,0.48968124
+289,full,"Saved as JPEG, quality 100",False,0.092853546
+289,full,"Saved as JPEG, quality 90",False,0.49380112
+293,short,None (saved as PNG),True,0
+293,short,One random pixel changed by 1,True,3.8146973e-06
+293,short,Brightened by 1 level,False,0.99999619
+293,short,One row cropped,False,
+293,short,"Halved in size, then restored",False,0.4752388
+293,short,"Saved as JPEG, quality 100",False,0.091468811
+293,short,"Saved as JPEG, quality 90",False,0.47450638
+293,full,None (saved as PNG),True,0
+293,full,One random pixel changed by 1,False,3.8146973e-06
+293,full,Brightened by 1 level,False,0.99999619
+293,full,One row cropped,False,
+293,full,"Halved in size, then restored",False,0.4946785
+293,full,"Saved as JPEG, quality 100",False,0.093772888
+293,full,"Saved as JPEG, quality 90",False,0.49735641
+318,short,None (saved as PNG),True,0
+318,short,One random pixel changed by 1,True,3.8146973e-06
+318,short,Brightened by 1 level,False,0.63644028
+318,short,One row cropped,False,
+318,short,"Halved in size, then restored",False,0.30373383
+318,short,"Saved as JPEG, quality 100",False,0.059997559
+318,short,"Saved as JPEG, quality 90",False,0.30500412
+318,full,None (saved as PNG),True,0
+318,full,One random pixel changed by 1,False,3.8146973e-06
+318,full,Brightened by 1 level,False,0.79149246
+318,full,One row cropped,False,
+318,full,"Halved in size, then restored",False,0.44824219
+318,full,"Saved as JPEG, quality 100",False,0.077526093
+318,full,"Saved as JPEG, quality 90",False,0.47516632
+344,short,None (saved as PNG),True,0
+344,short,One random pixel changed by 1,True,3.8146973e-06
+344,short,Brightened by 1 level,False,1
+344,short,One row cropped,False,
+344,short,"Halved in size, then restored",False,0.47751617
+344,short,"Saved as JPEG, quality 100",False,0.09148407
+344,short,"Saved as JPEG, quality 90",False,0.47806931
+344,full,None (saved as PNG),True,0
+344,full,One random pixel changed by 1,False,3.8146973e-06
+344,full,Brightened by 1 level,False,1
+344,full,One row cropped,False,
+344,full,"Halved in size, then restored",False,0.49508286
+344,full,"Saved as JPEG, quality 100",False,0.092815399
+344,full,"Saved as JPEG, quality 90",False,0.49753952
+349,short,None (saved as PNG),True,0
+349,short,One random pixel changed by 1,True,3.8146973e-06
+349,short,Brightened by 1 level,False,0.95225143
+349,short,One row cropped,False,
+349,short,"Halved in size, then restored",False,0.48868179
+349,short,"Saved as JPEG, quality 100",False,0.089221954
+349,short,"Saved as JPEG, quality 90",False,0.48697662
+349,full,None (saved as PNG),True,0
+349,full,One random pixel changed by 1,False,3.8146973e-06
+349,full,Brightened by 1 level,False,0.9610405
+349,full,One row cropped,False,
+349,full,"Halved in size, then restored",False,0.49542999
+349,full,"Saved as JPEG, quality 100",False,0.090251923
+349,full,"Saved as JPEG, quality 90",False,0.49656296
+355,short,None (saved as PNG),True,0
+355,short,One random pixel changed by 1,True,3.8146973e-06
+355,short,Brightened by 1 level,False,1
+355,short,One row cropped,False,
+355,short,"Halved in size, then restored",False,0.46798706
+355,short,"Saved as JPEG, quality 100",False,0.092433929
+355,short,"Saved as JPEG, quality 90",False,0.47558212
+355,full,None (saved as PNG),True,0
+355,full,One random pixel changed by 1,False,3.8146973e-06
+355,full,Brightened by 1 level,False,1
+355,full,One row cropped,False,
+355,full,"Halved in size, then restored",False,0.49185181
+355,full,"Saved as JPEG, quality 100",False,0.092582703
+355,full,"Saved as JPEG, quality 90",False,0.49555969
+364,short,None (saved as PNG),True,0
+364,short,One random pixel changed by 1,True,3.8146973e-06
+364,short,Brightened by 1 level,False,0.99954987
+364,short,One row cropped,False,
+364,short,"Halved in size, then restored",False,0.49970245
+364,short,"Saved as JPEG, quality 100",False,0.093502045
+364,short,"Saved as JPEG, quality 90",False,0.50121689
+364,full,None (saved as PNG),True,0
+364,full,One random pixel changed by 1,False,3.8146973e-06
+364,full,Brightened by 1 level,False,0.99973297
+364,full,One row cropped,False,
+364,full,"Halved in size, then restored",False,0.49871826
+364,full,"Saved as JPEG, quality 100",False,0.092575073
+364,full,"Saved as JPEG, quality 90",False,0.49968719
+367,short,None (saved as PNG),True,0
+367,short,One random pixel changed by 1,True,3.8146973e-06
+367,short,Brightened by 1 level,False,0.99273682
+367,short,One row cropped,False,
+367,short,"Halved in size, then restored",False,0.4985466
+367,short,"Saved as JPEG, quality 100",False,0.092430115
+367,short,"Saved as JPEG, quality 90",False,0.49816895
+367,full,None (saved as PNG),True,0
+367,full,One random pixel changed by 1,False,3.8146973e-06
+367,full,Brightened by 1 level,False,0.99537659
+367,full,One row cropped,False,
+367,full,"Halved in size, then restored",False,0.49932861
+367,full,"Saved as JPEG, quality 100",False,0.091156006
+367,full,"Saved as JPEG, quality 90",False,0.49834061
+373,short,None (saved as PNG),True,0
+373,short,One random pixel changed by 1,True,3.8146973e-06
+373,short,Brightened by 1 level,False,0.98061371
+373,short,One row cropped,False,
+373,short,"Halved in size, then restored",False,0.43152618
+373,short,"Saved as JPEG, quality 100",False,0.088474274
+373,short,"Saved as JPEG, quality 90",False,0.44321442
+373,full,None (saved as PNG),True,0
+373,full,One random pixel changed by 1,False,3.8146973e-06
+373,full,Brightened by 1 level,False,0.98924637
+373,full,One row cropped,False,
+373,full,"Halved in size, then restored",False,0.48631668
+373,full,"Saved as JPEG, quality 100",False,0.092159271
+373,full,"Saved as JPEG, quality 90",False,0.49163055
+387,short,None (saved as PNG),True,0
+387,short,One random pixel changed by 1,True,3.8146973e-06
+387,short,Brightened by 1 level,False,0.99498749
+387,short,One row cropped,False,
+387,short,"Halved in size, then restored",False,0.47142792
+387,short,"Saved as JPEG, quality 100",False,0.092086792
+387,short,"Saved as JPEG, quality 90",False,0.47627258
+387,full,None (saved as PNG),True,0
+387,full,One random pixel changed by 1,False,3.8146973e-06
+387,full,Brightened by 1 level,False,0.99608612
+387,full,One row cropped,False,
+387,full,"Halved in size, then restored",False,0.49282455
+387,full,"Saved as JPEG, quality 100",False,0.091976166
+387,full,"Saved as JPEG, quality 90",False,0.49669647
+388,short,None (saved as PNG),True,0
+388,short,One random pixel changed by 1,True,3.8146973e-06
+388,short,Brightened by 1 level,False,0.99947739
+388,short,One row cropped,False,
+388,short,"Halved in size, then restored",False,0.47087479
+388,short,"Saved as JPEG, quality 100",False,0.092262268
+388,short,"Saved as JPEG, quality 90",False,0.47278214
+388,full,None (saved as PNG),True,0
+388,full,One random pixel changed by 1,False,3.8146973e-06
+388,full,Brightened by 1 level,False,0.9996109
+388,full,One row cropped,False,
+388,full,"Halved in size, then restored",False,0.49143219
+388,full,"Saved as JPEG, quality 100",False,0.092327118
+388,full,"Saved as JPEG, quality 90",False,0.49565887
+390,short,None (saved as PNG),True,0
+390,short,One random pixel changed by 1,True,3.8146973e-06
+390,short,Brightened by 1 level,False,0.99364853
+390,short,One row cropped,False,
+390,short,"Halved in size, then restored",False,0.49749756
+390,short,"Saved as JPEG, quality 100",False,0.093223572
+390,short,"Saved as JPEG, quality 90",False,0.49773788
+390,full,None (saved as PNG),True,0
+390,full,One random pixel changed by 1,False,3.8146973e-06
+390,full,Brightened by 1 level,False,0.99590302
+390,full,One row cropped,False,
+390,full,"Halved in size, then restored",False,0.49892426
+390,full,"Saved as JPEG, quality 100",False,0.092693329
+390,full,"Saved as JPEG, quality 90",False,0.50018311
+430,short,None (saved as PNG),True,0
+430,short,One random pixel changed by 1,True,3.8146973e-06
+430,short,Brightened by 1 level,False,0.97483444
+430,short,One row cropped,False,
+430,short,"Halved in size, then restored",False,0.46416092
+430,short,"Saved as JPEG, quality 100",False,0.090003967
+430,short,"Saved as JPEG, quality 90",False,0.46353149
+430,full,None (saved as PNG),True,0
+430,full,One random pixel changed by 1,False,3.8146973e-06
+430,full,Brightened by 1 level,False,0.98635483
+430,full,One row cropped,False,
+430,full,"Halved in size, then restored",False,0.49024963
+430,full,"Saved as JPEG, quality 100",False,0.092220306
+430,full,"Saved as JPEG, quality 90",False,0.49765778
