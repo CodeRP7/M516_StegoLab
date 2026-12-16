@@ -2,7 +2,7 @@
 
 An image steganography and machine-learning steganalysis platform. It hides encrypted messages in images with least significant bit (LSB) embedding, then measures how well classifiers can detect them.
 
-**Status:** Phases 1 and 2 of 7 (dataset and steganography) are complete. Image-quality experiments, detection and the app are not built yet.
+**Status:** Phases 1 to 3 of 7 (dataset, steganography and image quality) are complete. Detection and the app are not built yet.
 
 ## Setup
 
@@ -78,6 +78,32 @@ The results are versioned in `data/metadata/`. The SHA-256 was computed from our
 - **Four exact copies are removed.**
 - **Likely repeat shots of a scene stay together.** Images are grouped when their 32 × 32 thumbnails correlate at 0.97 or more, a threshold chosen by viewing candidate pairs. Strongly reframed shots can still be missed.
 
+## Experiments
+
+```powershell
+.venv\Scripts\python -m src.experiments recovery
+.venv\Scripts\python -m src.experiments quality
+```
+
+On an 8-core laptop these take about one and four minutes. They use training images only and write CSV files to `results/`, which the notebooks analyse.
+
+### Results so far
+
+**Image quality, 1,200 training images** ([notebook 02](notebooks/02_steganography_experiments.ipynb))
+
+| Rate (bits per pixel) | Message bytes | Mean MSE | Mean PSNR (dB) | Median SSIM | Lowest SSIM |
+|---|---|---|---|---|---|
+| 0.05 | 1,590 | 0.025 | 64.15 | 0.9998 | 0.9995 |
+| 0.1 | 3,228 | 0.050 | 61.14 | 0.9995 | 0.9990 |
+| 0.2 | 6,505 | 0.100 | 58.13 | 0.9990 | 0.9978 |
+| 0.4 | 13,059 | 0.200 | 55.12 | 0.9981 | 0.9946 |
+| 0.6 | 19,612 | 0.300 | 53.36 | 0.9972 | 0.9900 |
+| 1.0 | 32,720 | 0.500 | 51.14 | 0.9953 | 0.9780 |
+
+MSE matches the theoretical value of rate ÷ 2. SSIM falls most in smooth and very dark images. These metrics describe visible quality only; they say nothing about detectability.
+
+**Message recovery, 50 training images.** Every message was recovered from an unmodified PNG. None survived JPEG saving (even at quality 100), halving and restoring the size, cropping one row, or brightening by one level.
+
 ## Tests
 
 ```powershell
@@ -93,5 +119,5 @@ They take about a minute, mostly because the key derivation is deliberately slow
 | `src/` | Reusable code |
 | `notebooks/` | Exploration and experiments |
 | `data/metadata/` | Image inventory, near-duplicate pairs and splits |
-| `results/figures/` | Figures produced by the notebooks |
+| `results/` | Experiment results (CSV) and notebook figures |
 | `tests/` | Unit tests |
