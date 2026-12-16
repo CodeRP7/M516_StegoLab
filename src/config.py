@@ -13,6 +13,7 @@ from pathlib import Path
 # --- Paths -----------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 METADATA_DIR = PROJECT_ROOT / "data" / "metadata"
+FEATURES_DIR = PROJECT_ROOT / "data" / "features"
 RESULTS_DIR = PROJECT_ROOT / "results"
 FIGURES_DIR = RESULTS_DIR / "figures"
 

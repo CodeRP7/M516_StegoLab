@@ -8,5 +8,6 @@ venv/
 data/cover/*
 data/stego/*
 data/download/
+data/features/
 models/*
 !.gitkeep
