@@ -5,7 +5,15 @@ Run from the project root::
     python -m src.experiments quality     # capacity against image quality
     python -m src.experiments recovery    # which edits a hidden message survives
 
-Both use training images only, so the test set stays unseen.
+Detection (build the feature tables of all three splits first)::
+
+    python -m src.experiments detection_models   # tune and train on training images
+    python -m src.experiments detection_val      # score those models on validation
+    python -m src.experiments importance         # feature importance, on validation
+    python -m src.experiments detection_test     # final scores on test images
+
+Only ``detection_test`` reads test images, and it can only score models that
+``detection_models`` has already saved.
 """
 
 from __future__ import annotations
@@ -13,14 +21,27 @@ from __future__ import annotations
 import argparse
 import io
 
+import joblib
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 from PIL import Image
+from sklearn.metrics import roc_auc_score
 
 from src import config
 from src.dataset_preparation import load_cover, load_splits, make_stego
 from src.decoder import decode
+from src.detector import (
+    ALL_FEATURES,
+    FEATURE_GROUPS,
+    FEATURE_SETS,
+    MODEL_NAMES,
+    balanced_pairs,
+    load_features,
+    mixed_rate_pairs,
+    train_detector,
+    train_single_feature_baseline,
+)
 from src.encoder import encode, max_message_bytes
 from src.errors import MessageNotFoundError
 from src.image_metrics import compare
@@ -111,8 +132,127 @@ def run_recovery() -> pd.DataFrame:
     return pd.DataFrame([row for rows in results for row in rows])
 
 
+# --- Detection ----------------------------------------------------------------------
+# A trained model is identified by (model, features, trained_on, train_rate), where
+# train_rate 0 means "one detector for all rates".
+MODELS_PATH = config.MODELS_DIR / "experiment_models.joblib"
+MIXED = 0.0
+
+
+def run_detection_models() -> pd.DataFrame:
+    """Tune and train every model on training images, and save them all."""
+    table = load_features("train")
+    models = {}
+
+    def train(features: str, trained_on: str, rate: float, rows: pd.DataFrame) -> None:
+        for name in MODEL_NAMES:
+            models[name, features, trained_on, rate] = train_detector(rows, name, FEATURE_SETS[features])
+
+    for rate in config.DETECTION_RATES:
+        rows = balanced_pairs(table, rate)
+        models["Best single feature", "single", "replacement", rate] = train_single_feature_baseline(rows)
+        for features in FEATURE_SETS:
+            train(features, "replacement", rate, rows)
+    for features in FEATURE_SETS:
+        train(features, "replacement", MIXED, mixed_rate_pairs(table))
+    for rate in config.MATCHING_RATES:
+        train("all", "matching", rate, balanced_pairs(table, rate, "matching"))
+
+    MODELS_PATH.parent.mkdir(exist_ok=True)
+    joblib.dump(models, MODELS_PATH)
+    return pd.DataFrame(
+        [
+            {"model": key[0], "features": key[1], "trained_on": key[2], "train_rate": key[3],
+             "cv_auc": model.cv_auc, "params": str(model.best_params or model.features)}
+            for key, model in models.items()
+        ]
+    )
+
+
+def _test_conditions(features: str, trained_on: str, train_rate: float) -> list[tuple[str, float]]:
+    """List the (method, rate) conditions each trained model is scored on."""
+    if trained_on == "matching":
+        return [("matching", train_rate)]
+    if features == "single":
+        rates = [train_rate]
+    else:  # also score at other rates, to see how well the model transfers
+        rates = config.DETECTION_RATES
+    conditions = [("replacement", rate) for rate in rates]
+    if train_rate in config.MATCHING_RATES:
+        conditions.append(("matching", train_rate))
+    return conditions
+
+
+def _run_detection(split: str) -> pd.DataFrame:
+    table = load_features(split)
+    parts = []
+    for (name, features, trained_on, train_rate), model in joblib.load(MODELS_PATH).items():
+        covers = table[table["label"] == config.LABEL_COVER]
+        conditions = [("none", 0.0, covers)]
+        for method, rate in _test_conditions(features, trained_on, train_rate):
+            rows = balanced_pairs(table, rate, method)
+            conditions.append((method, rate, rows[rows["label"] == config.LABEL_STEGO]))
+        for method, rate, rows in conditions:
+            parts.append(
+                rows[["image_id", "scene_group", "label"]].assign(
+                    model=name, features=features, trained_on=trained_on, train_rate=train_rate,
+                    method=method, rate=rate, score=model.score(rows),
+                )
+            )
+    return pd.concat(parts, ignore_index=True)
+
+
+def run_detection_val() -> pd.DataFrame:
+    return _run_detection("val")
+
+
+def run_detection_test() -> pd.DataFrame:
+    return _run_detection("test")
+
+
+def run_importance(repeats: int = 20) -> pd.DataFrame:
+    """Measure what each feature and feature group contributes, on validation images.
+
+    * "shuffle": AUC lost when one feature (or group) is shuffled between images.
+    * "only": AUC of a model retrained on one group alone.
+    * "without": AUC of a model retrained without that group.
+
+    All use the detectors trained on mixed rates.
+    """
+    train, val = mixed_rate_pairs(load_features("train")), mixed_rate_pairs(load_features("val"))
+    models = joblib.load(MODELS_PATH)
+    rng = np.random.default_rng(config.SEED)
+    labels, rows = val["label"], []
+    for name in MODEL_NAMES:
+        model = models[name, "all", "replacement", MIXED]
+        full = roc_auc_score(labels, model.score(val))
+        rows.append({"model": name, "kind": "full", "name": "all", "value": full})
+        targets = {**{feature: [feature] for feature in ALL_FEATURES}, **FEATURE_GROUPS}
+        for target, columns in targets.items():
+            drops = []
+            for _ in range(repeats):
+                shuffled = val.copy()
+                shuffled[columns] = val[columns].to_numpy()[rng.permutation(len(val))]
+                drops.append(full - roc_auc_score(labels, model.score(shuffled)))
+            kind = "shuffle group" if target in FEATURE_GROUPS else "shuffle"
+            rows.append({"model": name, "kind": kind, "name": target, "value": np.mean(drops)})
+        for group, columns in FEATURE_GROUPS.items():
+            rest = [feature for feature in ALL_FEATURES if feature not in columns]
+            for kind, chosen in (("only", columns), ("without", rest)):
+                auc = roc_auc_score(labels, train_detector(train, name, chosen).score(val))
+                rows.append({"model": name, "kind": kind, "name": group, "value": auc})
+    return pd.DataFrame(rows)
+
+
 # --- Command line ------------------------------------------------------------------
-EXPERIMENTS = {"quality": run_quality, "recovery": run_recovery}
+EXPERIMENTS = {
+    "quality": run_quality,
+    "recovery": run_recovery,
+    "detection_models": run_detection_models,
+    "detection_val": run_detection_val,
+    "importance": run_importance,
+    "detection_test": run_detection_test,
+}
 
 
 def main() -> None:
@@ -121,8 +261,13 @@ def main() -> None:
     name = parser.parse_args().name
     results = EXPERIMENTS[name]()
     config.RESULTS_DIR.mkdir(exist_ok=True)
-    path = config.RESULTS_DIR / f"{name}.csv"
-    results.to_csv(path, index=False, float_format="%.8g", lineterminator="\n")
+    # Per-image detection scores are long, so they are stored compressed.
+    compress = name in ("detection_val", "detection_test")
+    path = config.RESULTS_DIR / (f"{name}.csv.gz" if compress else f"{name}.csv")
+    results.to_csv(
+        path, index=False, float_format="%.8g", lineterminator="\n",
+        compression={"method": "gzip", "mtime": 1} if compress else None,
+    )
     print(f"Saved {len(results):,} rows to {path}")
 
 

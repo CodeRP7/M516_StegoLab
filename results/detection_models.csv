@@ -1,0 +1,72 @@
+model,features,trained_on,train_rate,cv_auc,params
+Best single feature,single,replacement,0.01,,['weighted_stego_rate']
+Logistic Regression,all,replacement,0.01,0.77144097,{'logisticregression__C': 0.1}
+Random Forest,all,replacement,0.01,0.81565278,"{'randomforestclassifier__max_features': 0.4, 'randomforestclassifier__min_samples_leaf': 12}"
+SVM,all,replacement,0.01,0.80435764,"{'svc__C': 10000, 'svc__gamma': 0.001}"
+Logistic Regression,general,replacement,0.01,0.53933681,{'logisticregression__C': 1000}
+Random Forest,general,replacement,0.01,0.53661111,"{'randomforestclassifier__max_features': 0.8, 'randomforestclassifier__min_samples_leaf': 4}"
+SVM,general,replacement,0.01,0.55114931,"{'svc__C': 1000, 'svc__gamma': 0.01}"
+Best single feature,single,replacement,0.02,,['weighted_stego_rate']
+Logistic Regression,all,replacement,0.02,0.90825694,{'logisticregression__C': 0.1}
+Random Forest,all,replacement,0.02,0.94388194,"{'randomforestclassifier__max_features': 0.4, 'randomforestclassifier__min_samples_leaf': 4}"
+SVM,all,replacement,0.02,0.93336806,"{'svc__C': 10000, 'svc__gamma': 0.001}"
+Logistic Regression,general,replacement,0.02,0.57587847,{'logisticregression__C': 100}
+Random Forest,general,replacement,0.02,0.56035764,"{'randomforestclassifier__max_features': 0.4, 'randomforestclassifier__min_samples_leaf': 4}"
+SVM,general,replacement,0.02,0.59628125,"{'svc__C': 10000, 'svc__gamma': 0.001}"
+Best single feature,single,replacement,0.05,,['weighted_stego_rate']
+Logistic Regression,all,replacement,0.05,0.98687847,{'logisticregression__C': 1000}
+Random Forest,all,replacement,0.05,0.99631597,"{'randomforestclassifier__max_features': 0.4, 'randomforestclassifier__min_samples_leaf': 1}"
+SVM,all,replacement,0.05,0.99454514,"{'svc__C': 1, 'svc__gamma': 0.1}"
+Logistic Regression,general,replacement,0.05,0.68139931,{'logisticregression__C': 100}
+Random Forest,general,replacement,0.05,0.65571181,"{'randomforestclassifier__max_features': 0.4, 'randomforestclassifier__min_samples_leaf': 4}"
+SVM,general,replacement,0.05,0.73167014,"{'svc__C': 10000, 'svc__gamma': 0.001}"
+Best single feature,single,replacement,0.1,,['weighted_stego_rate']
+Logistic Regression,all,replacement,0.1,0.99902083,{'logisticregression__C': 10}
+Random Forest,all,replacement,0.1,0.99965799,"{'randomforestclassifier__max_features': 'sqrt', 'randomforestclassifier__min_samples_leaf': 1}"
+SVM,all,replacement,0.1,0.99965625,"{'svc__C': 10, 'svc__gamma': 0.1}"
+Logistic Regression,general,replacement,0.1,0.809125,{'logisticregression__C': 100}
+Random Forest,general,replacement,0.1,0.79534722,"{'randomforestclassifier__max_features': 0.4, 'randomforestclassifier__min_samples_leaf': 4}"
+SVM,general,replacement,0.1,0.85739236,"{'svc__C': 10000, 'svc__gamma': 0.001}"
+Best single feature,single,replacement,0.2,,['weighted_stego_rate']
+Logistic Regression,all,replacement,0.2,0.99916319,{'logisticregression__C': 0.1}
+Random Forest,all,replacement,0.2,0.99997396,"{'randomforestclassifier__max_features': 'sqrt', 'randomforestclassifier__min_samples_leaf': 1}"
+SVM,all,replacement,0.2,0.99994097,"{'svc__C': 1, 'svc__gamma': 0.1}"
+Logistic Regression,general,replacement,0.2,0.94842708,{'logisticregression__C': 100}
+Random Forest,general,replacement,0.2,0.93569444,"{'randomforestclassifier__max_features': 0.8, 'randomforestclassifier__min_samples_leaf': 4}"
+SVM,general,replacement,0.2,0.96411111,"{'svc__C': 10000, 'svc__gamma': 0.001}"
+Best single feature,single,replacement,0.4,,['sample_pairs_rate']
+Logistic Regression,all,replacement,0.4,1,{'logisticregression__C': 0.01}
+Random Forest,all,replacement,0.4,1,"{'randomforestclassifier__max_features': 'sqrt', 'randomforestclassifier__min_samples_leaf': 1}"
+SVM,all,replacement,0.4,1,"{'svc__C': 10, 'svc__gamma': 0.001}"
+Logistic Regression,general,replacement,0.4,0.99602431,{'logisticregression__C': 1000}
+Random Forest,general,replacement,0.4,0.99428646,"{'randomforestclassifier__max_features': 'sqrt', 'randomforestclassifier__min_samples_leaf': 1}"
+SVM,general,replacement,0.4,0.99776736,"{'svc__C': 10000, 'svc__gamma': 0.001}"
+Best single feature,single,replacement,0.6,,['sample_pairs_rate']
+Logistic Regression,all,replacement,0.6,1,{'logisticregression__C': 0.01}
+Random Forest,all,replacement,0.6,1,"{'randomforestclassifier__max_features': 'sqrt', 'randomforestclassifier__min_samples_leaf': 1}"
+SVM,all,replacement,0.6,1,"{'svc__C': 1, 'svc__gamma': 0.001}"
+Logistic Regression,general,replacement,0.6,0.99913542,{'logisticregression__C': 100}
+Random Forest,general,replacement,0.6,0.99955208,"{'randomforestclassifier__max_features': 'sqrt', 'randomforestclassifier__min_samples_leaf': 1}"
+SVM,general,replacement,0.6,0.99975694,"{'svc__C': 10, 'svc__gamma': 0.01}"
+Best single feature,single,replacement,1,,['sample_pairs_rate']
+Logistic Regression,all,replacement,1,1,{'logisticregression__C': 0.01}
+Random Forest,all,replacement,1,1,"{'randomforestclassifier__max_features': 'sqrt', 'randomforestclassifier__min_samples_leaf': 1}"
+SVM,all,replacement,1,1,"{'svc__C': 1, 'svc__gamma': 0.001}"
+Logistic Regression,general,replacement,1,1,{'logisticregression__C': 0.01}
+Random Forest,general,replacement,1,1,"{'randomforestclassifier__max_features': 'sqrt', 'randomforestclassifier__min_samples_leaf': 1}"
+SVM,general,replacement,1,1,"{'svc__C': 1, 'svc__gamma': 0.001}"
+Logistic Regression,all,replacement,0,0.95388542,{'logisticregression__C': 1000}
+Random Forest,all,replacement,0,0.96497917,"{'randomforestclassifier__max_features': 0.4, 'randomforestclassifier__min_samples_leaf': 12}"
+SVM,all,replacement,0,0.95852431,"{'svc__C': 1000, 'svc__gamma': 0.001}"
+Logistic Regression,general,replacement,0,0.80392014,{'logisticregression__C': 10}
+Random Forest,general,replacement,0,0.79875347,"{'randomforestclassifier__max_features': 0.4, 'randomforestclassifier__min_samples_leaf': 12}"
+SVM,general,replacement,0,0.83320139,"{'svc__C': 10000, 'svc__gamma': 0.001}"
+Logistic Regression,all,matching,0.1,0.74470833,{'logisticregression__C': 1000}
+Random Forest,all,matching,0.1,0.68090451,"{'randomforestclassifier__max_features': 0.4, 'randomforestclassifier__min_samples_leaf': 1}"
+SVM,all,matching,0.1,0.78320139,"{'svc__C': 10000, 'svc__gamma': 0.001}"
+Logistic Regression,all,matching,0.4,0.93187847,{'logisticregression__C': 1000}
+Random Forest,all,matching,0.4,0.89962847,"{'randomforestclassifier__max_features': 0.8, 'randomforestclassifier__min_samples_leaf': 1}"
+SVM,all,matching,0.4,0.93690278,"{'svc__C': 10000, 'svc__gamma': 0.001}"
+Logistic Regression,all,matching,1,0.98446875,{'logisticregression__C': 10000}
+Random Forest,all,matching,1,0.97611632,"{'randomforestclassifier__max_features': 'sqrt', 'randomforestclassifier__min_samples_leaf': 1}"
+SVM,all,matching,1,0.98485417,"{'svc__C': 10000, 'svc__gamma': 0.001}"

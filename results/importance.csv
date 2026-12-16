@@ -1,0 +1,139 @@
+model,kind,name,value
+Logistic Regression,full,all,0.95708125
+Logistic Regression,shuffle,mean,5.4375e-05
+Logistic Regression,shuffle,std,1.125e-05
+Logistic Regression,shuffle,skewness,6.5e-05
+Logistic Regression,shuffle,kurtosis,0.000100625
+Logistic Regression,shuffle,entropy,0.0016515625
+Logistic Regression,shuffle,lsb_imbalance,0.0027146875
+Logistic Regression,shuffle,pov_chi_square,0.018993438
+Logistic Regression,shuffle,pov_gap,0.0044184375
+Logistic Regression,shuffle,pov_gap_ratio,0.02421125
+Logistic Regression,shuffle,histogram_smoothness,0.018861875
+Logistic Regression,shuffle,neighbour_correlation,-0.0001778125
+Logistic Regression,shuffle,difference_0,0.092254375
+Logistic Regression,shuffle,difference_1,0.075119688
+Logistic Regression,shuffle,difference_2,0.052330625
+Logistic Regression,shuffle,difference_3,0.020908437
+Logistic Regression,shuffle,lsb_agreement,0.060098437
+Logistic Regression,shuffle,sample_pairs_rate,0.0210625
+Logistic Regression,shuffle,rs_rate,0.013068438
+Logistic Regression,shuffle,local_variance_p10,-0.000109375
+Logistic Regression,shuffle,local_variance_p50,0.000153125
+Logistic Regression,shuffle,local_variance_p90,-7.90625e-05
+Logistic Regression,shuffle,flat_share,0.02450625
+Logistic Regression,shuffle,residual_mean_abs,0.00033375
+Logistic Regression,shuffle,residual_median_abs,-0.0001271875
+Logistic Regression,shuffle,second_difference_0,0.23974969
+Logistic Regression,shuffle,second_difference_1,0.241845
+Logistic Regression,shuffle,second_difference_2,0.15243031
+Logistic Regression,shuffle,second_difference_3,0.048719062
+Logistic Regression,shuffle,second_difference_odd,0.16868781
+Logistic Regression,shuffle,weighted_stego_rate,0.52643563
+Logistic Regression,shuffle group,intensity,0.0001459375
+Logistic Regression,shuffle group,histogram,0.022169062
+Logistic Regression,shuffle group,pairs,0.0092096875
+Logistic Regression,shuffle group,variance,0.02570125
+Logistic Regression,shuffle group,residual,0.49974
+Logistic Regression,only,intensity,0.5
+Logistic Regression,without,intensity,0.958175
+Logistic Regression,only,histogram,0.77668125
+Logistic Regression,without,histogram,0.9549125
+Logistic Regression,only,pairs,0.93408125
+Logistic Regression,without,pairs,0.956325
+Logistic Regression,only,variance,0.61408438
+Logistic Regression,without,variance,0.95650625
+Logistic Regression,only,residual,0.95615625
+Logistic Regression,without,residual,0.94085625
+Random Forest,full,all,0.969975
+Random Forest,shuffle,mean,-0.000149375
+Random Forest,shuffle,std,-8.84375e-05
+Random Forest,shuffle,skewness,0.00011625
+Random Forest,shuffle,kurtosis,-0.0001278125
+Random Forest,shuffle,entropy,-0.0002175
+Random Forest,shuffle,lsb_imbalance,-8.40625e-05
+Random Forest,shuffle,pov_chi_square,-0.000195
+Random Forest,shuffle,pov_gap,3.75e-05
+Random Forest,shuffle,pov_gap_ratio,0.0010578125
+Random Forest,shuffle,histogram_smoothness,0.00053375
+Random Forest,shuffle,neighbour_correlation,-0.000124375
+Random Forest,shuffle,difference_0,0.0002571875
+Random Forest,shuffle,difference_1,0.00032375
+Random Forest,shuffle,difference_2,-5.1875e-05
+Random Forest,shuffle,difference_3,8e-05
+Random Forest,shuffle,lsb_agreement,3.75e-05
+Random Forest,shuffle,sample_pairs_rate,0.0065959375
+Random Forest,shuffle,rs_rate,0.0015565625
+Random Forest,shuffle,local_variance_p10,0.000121875
+Random Forest,shuffle,local_variance_p50,9.875e-05
+Random Forest,shuffle,local_variance_p90,-0.000171875
+Random Forest,shuffle,flat_share,0.0001459375
+Random Forest,shuffle,residual_mean_abs,0.00018125
+Random Forest,shuffle,residual_median_abs,4.6875e-06
+Random Forest,shuffle,second_difference_0,0.0001496875
+Random Forest,shuffle,second_difference_1,0.0005721875
+Random Forest,shuffle,second_difference_2,0.0005825
+Random Forest,shuffle,second_difference_3,-0.00015625
+Random Forest,shuffle,second_difference_odd,-0.000255
+Random Forest,shuffle,weighted_stego_rate,0.28481844
+Random Forest,shuffle group,intensity,-0.0001621875
+Random Forest,shuffle group,histogram,0.0031759375
+Random Forest,shuffle group,pairs,0.013035
+Random Forest,shuffle group,variance,0.000345
+Random Forest,shuffle group,residual,0.28472938
+Random Forest,only,intensity,0.50017812
+Random Forest,without,intensity,0.96995625
+Random Forest,only,histogram,0.78980313
+Random Forest,without,histogram,0.96699375
+Random Forest,only,pairs,0.947275
+Random Forest,without,pairs,0.96988125
+Random Forest,only,variance,0.65383125
+Random Forest,without,variance,0.9701125
+Random Forest,only,residual,0.96685
+Random Forest,without,residual,0.95469375
+SVM,full,all,0.964825
+SVM,shuffle,mean,0.00141375
+SVM,shuffle,std,0.004526875
+SVM,shuffle,skewness,0.00271
+SVM,shuffle,kurtosis,0.0044409375
+SVM,shuffle,entropy,0.016071563
+SVM,shuffle,lsb_imbalance,0.0031871875
+SVM,shuffle,pov_chi_square,0.05329875
+SVM,shuffle,pov_gap,-8.65625e-05
+SVM,shuffle,pov_gap_ratio,0.01604625
+SVM,shuffle,histogram_smoothness,0.040981563
+SVM,shuffle,neighbour_correlation,0.0032646875
+SVM,shuffle,difference_0,0.004016875
+SVM,shuffle,difference_1,0.00512625
+SVM,shuffle,difference_2,0.0072853125
+SVM,shuffle,difference_3,0.013923125
+SVM,shuffle,lsb_agreement,0.02651125
+SVM,shuffle,sample_pairs_rate,0.085632813
+SVM,shuffle,rs_rate,0.036307188
+SVM,shuffle,local_variance_p10,0.004053125
+SVM,shuffle,local_variance_p50,0.0068646875
+SVM,shuffle,local_variance_p90,0.0035884375
+SVM,shuffle,flat_share,0.037771875
+SVM,shuffle,residual_mean_abs,0.005395625
+SVM,shuffle,residual_median_abs,0.0024209375
+SVM,shuffle,second_difference_0,0.056577188
+SVM,shuffle,second_difference_1,0.027843438
+SVM,shuffle,second_difference_2,0.0022896875
+SVM,shuffle,second_difference_3,0.015288438
+SVM,shuffle,second_difference_odd,0.00370625
+SVM,shuffle,weighted_stego_rate,0.27590563
+SVM,shuffle group,intensity,0.0085665625
+SVM,shuffle group,histogram,0.024690313
+SVM,shuffle group,pairs,0.12134031
+SVM,shuffle group,variance,0.040661563
+SVM,shuffle group,residual,0.278955
+SVM,only,intensity,0.50100625
+SVM,without,intensity,0.96653125
+SVM,only,histogram,0.7917875
+SVM,without,histogram,0.96440625
+SVM,only,pairs,0.94440625
+SVM,without,pairs,0.9648
+SVM,only,variance,0.64597187
+SVM,without,variance,0.9662875
+SVM,only,residual,0.96325625
+SVM,without,residual,0.94713125
