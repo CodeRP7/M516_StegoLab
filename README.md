@@ -2,7 +2,7 @@
 
 An image steganography and machine-learning steganalysis platform. It hides encrypted messages in images with least significant bit (LSB) embedding, then measures how well classifiers can detect them.
 
-**Status:** Phases 1 to 3 of 7 (dataset, steganography and image quality) are complete. Detection and the app are not built yet.
+**Status:** Phases 1 to 4 of 7 (dataset, steganography, image quality and features) are complete. Trained detection models and the app are not built yet.
 
 ## Setup
 
@@ -103,6 +103,28 @@ On an 8-core laptop these take about one and four minutes. They use training ima
 MSE matches the theoretical value of rate ÷ 2. SSIM falls most in smooth and very dark images. These metrics describe visible quality only; they say nothing about detectability.
 
 **Message recovery, 50 training images.** Every message was recovered from an unmodified PNG. None survived JPEG saving (even at quality 100), halving and restoring the size, cropping one row, or brightening by one level.
+
+## Steganalysis features
+
+```powershell
+.venv\Scripts\python -m src.feature_extraction train
+```
+
+This takes about six minutes and writes `data/features/main_train.csv`, which is not versioned because it can be rebuilt exactly. Notebook 03 needs it.
+
+Each image is described by 30 features in five groups: intensity, histogram, pixel pairs, local variance and prediction residuals. Three of them are published detectors that estimate the embedding rate: RS analysis (Fridrich, Goljan and Du, 2001), sample pairs (Dumitrescu, Wu and Wang, 2003) and weighted stego (Fridrich and Goljan, 2004).
+
+**ROC-AUC of selected single features, 1,200 training images** ([notebook 03](notebooks/03_feature_analysis.ipynb)). 0.5 is guessing.
+
+| Feature | 0.05 bpp | 0.1 bpp | 0.4 bpp | 1.0 bpp |
+|---|---|---|---|---|
+| Weighted stego | 0.98 | 1.00 | 1.00 | 1.00 |
+| Sample pairs | 0.94 | 0.99 | 1.00 | 1.00 |
+| RS analysis | 0.93 | 0.98 | 1.00 | 0.91 |
+| Pair gap relative to shifted pairs | 0.61 | 0.71 | 0.94 | 1.00 |
+| Mean brightness | 0.50 | 0.50 | 0.50 | 0.50 |
+
+These are exploratory training-set figures, not final detection results. The three detectors target LSB replacement only.
 
 ## Tests
 
