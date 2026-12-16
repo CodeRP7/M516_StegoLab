@@ -2,7 +2,7 @@
 
 An image steganography and machine-learning steganalysis platform. It hides encrypted messages in images with least significant bit (LSB) embedding, then measures how well classifiers can detect them.
 
-**Status:** Phase 1 of 7 (foundation and dataset) is complete. Embedding, detection and the app are not built yet.
+**Status:** Phases 1 and 2 of 7 (dataset and steganography) are complete. Image-quality experiments, detection and the app are not built yet.
 
 ## Setup
 
@@ -12,6 +12,39 @@ Requires Python 3.13. In PowerShell, from the project folder:
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
+
+## Hide and recover a message
+
+Both commands ask for a passphrase.
+
+```powershell
+.venv\Scripts\python -m src.encoder photo.png secret.png "Meet at 6 pm"
+.venv\Scripts\python -m src.decoder secret.png
+```
+
+Covers can be 8-bit grayscale or RGB images. Stego images must be PNG, BMP, PGM or PPM, because lossy compression such as JPEG destroys the message. A 512 × 512 grayscale image holds up to 32,720 bytes of text.
+
+### How it works
+
+1. scrypt derives two keys from the passphrase and a fresh random salt: one for encryption and one for pixel positions.
+2. AES-256-GCM encrypts the message and adds an authentication tag.
+3. The result replaces the least significant bits of selected pixels.
+
+| Data | Bytes | Location |
+|---|---|---|
+| Salt | 16 | First 128 samples |
+| Nonce | 12 | Key-dependent samples |
+| Ciphertext length | 4 | Key-dependent samples |
+| Ciphertext and tag | message + 16 | Key-dependent samples |
+
+### Limits
+
+- **Hidden is not undetectable.** Encryption protects the content, not the fact that an image was modified. Measuring that is the purpose of the detection phases.
+- **Any editing can destroy the message.** Resizing, cropping and lossy saving all do, and so do many messaging apps and social networks.
+- **Only payload bits are authenticated.** Changes to pixels or bit planes that carry no data are not noticed.
+- **Keep the original cover private.** Anyone with both versions can see which pixels changed.
+- **Passing a message on the command line** may leave it in your shell history.
+- **A wrong passphrase, a damaged image and a clean image give the same error.** This avoids confirming that a message exists.
 
 ## Dataset
 
@@ -41,6 +74,7 @@ The results are versioned in `data/metadata/`. The SHA-256 was computed from our
 
 - **Cover images are split before embedding.** Stego variants will inherit their cover's split.
 - **Subsets are nested.** An image has the same split in every subset.
+- **Stego images are generated when needed.** `make_stego` embeds seeded random bits, so the same image, rate and seed always give the same result. Random bits stand in for encrypted messages, whose fresh randomness cannot be reproduced.
 - **Four exact copies are removed.**
 - **Likely repeat shots of a scene stay together.** Images are grouped when their 32 × 32 thumbnails correlate at 0.97 or more, a threshold chosen by viewing candidate pairs. Strongly reframed shots can still be missed.
 
@@ -50,7 +84,7 @@ The results are versioned in `data/metadata/`. The SHA-256 was computed from our
 .venv\Scripts\python -m pytest
 ```
 
-The tests use synthetic images, so they don't need the dataset.
+They take about a minute, mostly because the key derivation is deliberately slow. Tests on real covers are skipped if BOSSBase is not extracted.
 
 ## Structure
 
