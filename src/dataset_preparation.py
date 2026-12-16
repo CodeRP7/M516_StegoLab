@@ -259,7 +259,12 @@ def load_splits(subset: str = "main", path: Path = config.SPLITS_CSV) -> pd.Data
 
 # --- Stego generation --------------------------------------------------------
 def make_stego(
-    cover: np.ndarray, image_id: int, rate: float, order: str = "random", seed: int = config.SEED
+    cover: np.ndarray,
+    image_id: int,
+    rate: float,
+    order: str = "random",
+    seed: int = config.SEED,
+    method: str = "replacement",
 ) -> np.ndarray:
     """Embed reproducible random bits at ``rate`` bits per pixel.
 
@@ -270,24 +275,42 @@ def make_stego(
 
     ``order`` is "random" (pixels chosen pseudorandomly, as in the encoder) or
     "sequential" (pixels filled from the top-left corner).
+
+    ``method`` is "replacement" (overwrite the LSB, as in the encoder) or
+    "matching" (if the LSB is wrong, add or subtract 1 at random). Matching hides
+    the same bits but avoids the even/odd asymmetry that replacement leaves.
     """
     if not 0 < rate <= 1:
         raise ValueError(f"The embedding rate must be in (0, 1], got {rate}")
     if order not in ("random", "sequential"):
         raise ValueError(f"Unknown embedding order {order!r}")
+    if method not in ("replacement", "matching"):
+        raise ValueError(f"Unknown embedding method {method!r}")
 
     def key(purpose: str) -> bytes:
         return hashlib.sha256(f"{purpose}|{seed}|{image_id}|{rate:.6f}|{order}".encode()).digest()
 
     count = round(rate * cover.size)
-    bits = np.unpackbits(
-        np.frombuffer(hashlib.shake_256(key("bits")).digest(count // 8 + 1), dtype=np.uint8)
-    )[:count]
+
+    def random_bits(purpose: str) -> np.ndarray:
+        data = hashlib.shake_256(key(purpose)).digest(count // 8 + 1)
+        return np.unpackbits(np.frombuffer(data, dtype=np.uint8))[:count]
+
+    bits = random_bits("bits")
     if order == "random":
         positions = keyed_positions(key("positions"), cover.size)[:count]
     else:
         positions = np.arange(count)
-    return embed_bits(cover, bits, positions)
+    if method == "replacement":
+        return embed_bits(cover, bits, positions)
+
+    flat = cover.ravel().astype(np.int16)
+    used = flat[positions]
+    step = 2 * random_bits("signs").astype(np.int16) - 1
+    step[used == 0] = 1  # stay within 0..255
+    step[used == 255] = -1
+    flat[positions] = used + step * ((used & 1) != bits)
+    return flat.astype(np.uint8).reshape(cover.shape)
 
 
 # --- Command line ------------------------------------------------------------

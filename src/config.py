@@ -14,6 +14,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 METADATA_DIR = PROJECT_ROOT / "data" / "metadata"
 FEATURES_DIR = PROJECT_ROOT / "data" / "features"
+MODELS_DIR = PROJECT_ROOT / "models"
 RESULTS_DIR = PROJECT_ROOT / "results"
 FIGURES_DIR = RESULTS_DIR / "figures"
 
@@ -45,3 +46,6 @@ NEAR_DUPLICATE_THRESHOLD = 0.97
 LABEL_COVER = 0
 LABEL_STEGO = 1
 EMBEDDING_RATES = (0.05, 0.1, 0.2, 0.4, 0.6, 1.0)  # bits per pixel
+# Detection is nearly perfect above 0.1, so lower rates are added to find its limit.
+DETECTION_RATES = (0.01, 0.02, *EMBEDDING_RATES)
+MATCHING_RATES = (0.1, 0.4, 1.0)  # rates at which LSB matching is also tested

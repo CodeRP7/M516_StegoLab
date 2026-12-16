@@ -70,6 +70,13 @@ def test_detectors_estimate_the_true_rate(cover, detector, rate):
     assert detector(image) == pytest.approx(rate, abs=0.05)
 
 
+def test_matching_evades_the_replacement_detectors(cover):
+    """LSB matching is exactly what these detectors are not designed for."""
+    stego = make_stego(cover, 1, 0.6, method="matching")
+    assert abs(fe.weighted_stego_rate(stego)) < 0.1
+    assert abs(fe.sample_pairs_rate(stego)) < 0.1
+
+
 def test_embedding_evens_out_pairs_of_values():
     image = (np.random.default_rng(0).integers(0, 128, (256, 256)) * 2).astype(np.uint8)  # even only
     before = fe.histogram_features(image)
@@ -82,6 +89,7 @@ def test_embedding_evens_out_pairs_of_values():
 def test_feature_table_pairs_each_cover_with_every_rate(monkeypatch, cover):
     monkeypatch.setattr(fe, "load_cover", lambda path: cover)
     table = fe.build_feature_table([1, 2], n_jobs=1)
-    assert len(table) == 2 * (1 + len(fe.config.EMBEDDING_RATES))
+    variants = len(fe.config.DETECTION_RATES) + len(fe.config.MATCHING_RATES)
+    assert len(table) == 2 * (1 + variants)
     assert (table["label"] == (table["rate"] > 0)).all()
-    assert (table.groupby("image_id")["label"].sum() == len(fe.config.EMBEDDING_RATES)).all()
+    assert (table.groupby("image_id")["label"].sum() == variants).all()

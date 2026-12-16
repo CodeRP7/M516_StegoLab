@@ -228,15 +228,23 @@ def feature_group_names() -> dict[str, list[str]]:
 # --- Feature tables ------------------------------------------------------------------
 def _image_rows(image_id: int) -> list[dict]:
     cover = load_cover(config.COVER_DIR / f"{image_id}.pgm")
-    rows = [{"image_id": image_id, "rate": 0.0, "label": config.LABEL_COVER, **extract_features(cover)}]
-    for rate in config.EMBEDDING_RATES:
-        stego = make_stego(cover, image_id, rate)
-        rows.append({"image_id": image_id, "rate": rate, "label": config.LABEL_STEGO, **extract_features(stego)})
-    return rows
+    variants = [("none", 0.0, cover)]
+    variants += [("replacement", rate, make_stego(cover, image_id, rate)) for rate in config.DETECTION_RATES]
+    variants += [("matching", rate, make_stego(cover, image_id, rate, method="matching")) for rate in config.MATCHING_RATES]
+    return [
+        {
+            "image_id": image_id,
+            "method": method,
+            "rate": rate,
+            "label": config.LABEL_COVER if method == "none" else config.LABEL_STEGO,
+            **extract_features(pixels),
+        }
+        for method, rate, pixels in variants
+    ]
 
 
-def build_feature_table(image_ids: list[int], n_jobs: int = -1) -> pd.DataFrame:
-    """Extract features for each cover (rate 0) and its stego image at every rate."""
+def build_feature_table(image_ids: list[int], n_jobs: int = 8) -> pd.DataFrame:
+    """Extract features for each cover (rate 0) and all its stego variants."""
     results = Parallel(n_jobs=n_jobs)(delayed(_image_rows)(image_id) for image_id in image_ids)
     return pd.DataFrame([row for rows in results for row in rows])
 

@@ -188,10 +188,21 @@ def test_make_stego_rate_and_reproducibility(rate, order):
         assert changed.max() > 0.99 * cover.size and changed.min() < 0.01 * cover.size
 
 
+def test_matching_carries_the_same_bits_with_steps_of_one():
+    for cover in (noise((512, 512)), np.zeros((64, 64), np.uint8), np.full((64, 64), 255, np.uint8)):
+        replaced = make_stego(cover, 7, 0.4)
+        matched = make_stego(cover, 7, 0.4, method="matching")
+        np.testing.assert_array_equal(matched & 1, replaced & 1)
+        assert np.abs(matched.astype(int) - cover).max() == 1
+        np.testing.assert_array_equal(matched != cover, replaced != cover)
+
+
 def test_make_stego_rejects_bad_arguments():
     for arguments in ((0.0,), (1.1,), (0.5, "spiral")):
         with pytest.raises(ValueError):
             make_stego(noise(), 1, *arguments)
+    with pytest.raises(ValueError):
+        make_stego(noise(), 1, 0.5, method="magic")
 
 
 def test_random_bits_are_a_fair_stand_in_for_encrypted_messages():
