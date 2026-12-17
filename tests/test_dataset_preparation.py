@@ -137,6 +137,16 @@ def test_validate_splits_detects_leakage():
         dp.validate_splits(leaking)
 
 
+def test_require_data_explains_what_is_missing(tmp_path, monkeypatch):
+    monkeypatch.setattr(dp.config, "COVER_DIR", tmp_path)
+    with pytest.raises(dp.DatasetError, match="BOSSBase images not found"):
+        dp.require_data()
+    (tmp_path / "1.pgm").write_bytes(b"")
+    dp.require_data()
+    with pytest.raises(dp.DatasetError, match="table.csv not found"):
+        dp.require_data(tmp_path / "table.csv")
+
+
 def test_load_splits_is_nested(tmp_path):
     path = tmp_path / "splits.csv"
     dp.create_splits(

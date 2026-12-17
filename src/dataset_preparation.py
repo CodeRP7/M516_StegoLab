@@ -242,6 +242,24 @@ def validate_splits(splits: pd.DataFrame) -> None:
         raise DatasetError("A scene group spans more than one split (data leakage)")
 
 
+def require_data(*extra_files: Path) -> None:
+    """Stop with a plain explanation if the dataset, or a needed file, is missing.
+
+    Notebooks call this first, so a missing download is reported clearly instead
+    of as an error deep inside a later cell.
+    """
+    if not (config.COVER_DIR / "1.pgm").is_file():
+        raise DatasetError(
+            f"BOSSBase images not found in {config.COVER_DIR}. This notebook needs them: "
+            "see the Dataset section of README.md. Its saved outputs can still be read without them."
+        )
+    for path in extra_files:
+        if not Path(path).is_file():
+            raise DatasetError(
+                f"{Path(path).name} not found. Build it first: see 'Reproduce the experiments' in README.md."
+            )
+
+
 def load_splits(subset: str = "main", path: Path = config.SPLITS_CSV) -> pd.DataFrame:
     """Load the saved split for ``subset`` ("dev", "main" or "full").
 
