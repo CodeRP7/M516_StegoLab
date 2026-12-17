@@ -332,7 +332,7 @@ def show_reliability() -> None:
 - **It only looks for LSB replacement**, the method this app uses. In tests it caught only {MATCHING_RATES[0.1]:.0%} to {MATCHING_RATES[1.0]:.0%} of images using the closely related LSB matching. Other methods were not tested.
 - **A clean result does not prove an image is clean.** Small messages are often missed.
 - **It raises false alarms.** It wrongly flagged {FALSE_ALARM_RATE:.1%} of unmodified test images.
-- **It was trained on one photo collection** (BOSSBase, 512 × 512 grayscale). Expect less reliable results on other images.
+- **It was trained on 1,200 photos from one collection** (BOSSBase, 512 × 512 grayscale). Expect less reliable results on other images.
 """
     )
     rows = "".join(
