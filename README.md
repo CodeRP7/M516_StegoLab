@@ -4,7 +4,7 @@ An image steganography and machine-learning steganalysis platform. It hides encr
 
 ## Key results
 
-Measured on BOSSBase 1.01 photographs. Detection results are from 400 unseen test covers and their stego versions.
+Measured on a fixed 2,000-photo subset of BOSSBase 1.01: 1,200 for training, 400 for validation and 400 held out for the final test. Detection results are from those 400 unseen test covers and their stego versions.
 
 - **Messages are recovered exactly** from untouched lossless files, but none survived JPEG saving, resizing, cropping or a one-level brightness change.
 - **The change is invisible by standard measures:** mean PSNR is 51.1 dB even at full capacity.
@@ -95,6 +95,8 @@ The results are versioned in `data/metadata/`. The SHA-256 was computed from our
 | dev | 120 | 40 | 40 | 200 |
 | main | 1,200 | 400 | 400 | 2,000 |
 | full | 5,998 | 1,999 | 1,999 | 9,996 |
+
+The experiments use `main`. `dev` was used while developing the code. `full` assigns every image, so the experiments can be enlarged without moving any test image into training.
 
 - **Cover images are split before embedding.** Stego variants inherit their cover's split.
 - **Subsets are nested.** An image has the same split in every subset.
