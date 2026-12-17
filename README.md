@@ -72,7 +72,7 @@ Covers can be 8-bit grayscale or RGB images. Stego images must be PNG, BMP, PGM 
 
 ## Dataset
 
-[BOSSBase 1.01](https://dde.binghamton.edu/download/ImageDB/BOSSbase_1.01.zip) (1.67 GB): 10,000 grayscale 512 × 512 PGM images.
+[BOSSBase 1.01](https://dde.binghamton.edu/download/) (1.67 GB): 10,000 grayscale 512 × 512 PGM images.
 
 Save the archive as `data/download/BOSSbase_1.01.zip`, then run the command below. It extracts the images to `data/cover/`. Git ignores both folders, so the dataset is never uploaded. To keep the 4 GB of data elsewhere, set `STEGOLAB_DATA_DIR` to another folder with the same layout.
 
