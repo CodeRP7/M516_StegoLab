@@ -10,6 +10,7 @@ data/stego/*
 data/download/
 data/features/
 models/*
+!models/detector.joblib
 
 # Reports are kept private
 docs/

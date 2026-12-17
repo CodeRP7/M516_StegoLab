@@ -33,7 +33,7 @@ This opens the app at http://localhost:8501. It has three tabs:
 
 - **Hide** encrypts a message, hides it in an image, maps which pixels changed and offers the result as a PNG.
 - **Recover** shows the message, given the right passphrase.
-- **Check** looks for traces of LSB embedding in a grayscale image and shows its last bits. It explains how much weight that image's result deserves, compared with the test images, and how reliable the detector is in general. It needs the trained detector (see [Reproduce the experiments](#reproduce-the-experiments)).
+- **Check** looks for traces of LSB embedding in a grayscale image and shows its last bits. It explains how much weight that image's result deserves, compared with the test images, and how reliable the detector is in general. It uses the trained detector in `models/detector.joblib`, which is included.
 
 Only this computer can open the app, and it does not save images, messages or passphrases.
 
@@ -121,9 +121,18 @@ Run these in order, after preparing the dataset. Times are for an 8-core laptop.
 | `src.experiments detection_test` | 1 min | Score the saved models on test images |
 | `src.detector` | 2 min | Train and save the app's detector |
 
-To check images in the app, you need only the `train` and `val` features and `src.detector`.
+The app's trained detector, `models/detector.joblib`, is included, so the Check tab works straight after setup. `src.detector` rebuilds it from the `train` and `val` features. It needs scikit-learn 1.8.0, as pinned in `requirements.txt`. Like any joblib or pickle file, it can run code when opened, so only open copies from a source you trust.
 
-Results go to `results/`. The four notebooks in `notebooks/` analyse them and can be opened in VS Code or Jupyter. To rerun one:
+Results go to `results/`. The four notebooks in `notebooks/` analyse them, and their saved outputs can be read in VS Code, Jupyter or on GitHub without running anything. To rerun them:
+
+| Notebook | Needs |
+|---|---|
+| `01_image_exploration` | The dataset |
+| `02_steganography_experiments` | The dataset |
+| `03_feature_analysis` | The dataset and the `train` features |
+| `04_model_evaluation` | Nothing extra: it uses the saved results |
+
+Notebooks 01–03 stop with a plain message if what they need is missing. To rerun one:
 
 ```powershell
 .venv\Scripts\python -m nbconvert --to notebook --execute --inplace notebooks/04_model_evaluation.ipynb
