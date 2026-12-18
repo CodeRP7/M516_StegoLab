@@ -1,3 +1,12 @@
+"""StegoLab web app: hide, recover and check for hidden messages.
+
+Run from the project root::
+
+    streamlit run app/main.py
+
+Images and passphrases are processed on this computer and are not saved.
+"""
+
 import sys
 from pathlib import Path
 
@@ -40,7 +49,7 @@ def read_upload(upload, *, stego: bool) -> np.ndarray | None:
         return None
     height, width = pixels.shape[:2]
     if height * width > MAX_PIXELS:
-        st.error(f"This image has {height * width / 1e6:.0f} megapixels. The limit is {MAX_PIXELS / 1e6:.0f}.")
+        st.error(f"This image has {height * width / 1e6:.0f} megapixels. The limit is {MAX_PIXELS / 1e6:.0f}.", icon=":material/error:")
         return None
     return pixels
 
@@ -88,8 +97,10 @@ def change_map(cover: np.ndarray, stego: np.ndarray) -> tuple[np.ndarray, int]:
     if changed.ndim == 3:
         changed = changed.any(axis=2)
     side = max(1, round(max(changed.shape) / 128))
-    height, width = (length // side * side for length in changed.shape)
-    blocks = changed[:height, :width].reshape(height // side, side, width // side, side).any(axis=(1, 3))
+    # Pad to whole blocks, so thin images and the last rows and columns are included.
+    changed = np.pad(changed, [(0, -length % side) for length in changed.shape])
+    height, width = changed.shape
+    blocks = changed.reshape(height // side, side, width // side, side).any(axis=(1, 3))
     return two_tone(np.kron(blocks, np.ones((6, 6), bool))), side
 
 
@@ -165,7 +176,7 @@ def show_hidden(cover: np.ndarray, result: dict) -> None:
         {
             "Pixel values changed": f"{metrics['changed']:.2%}",
             "PSNR": f"{metrics['psnr']:.1f} dB",
-            "SSIM": f"{metrics['ssim']:.5f}",
+            "SSIM": "n/a (too small)" if np.isnan(metrics["ssim"]) else f"{metrics['ssim']:.5f}",
         }.items(),
     ):
         column.metric(name, value)

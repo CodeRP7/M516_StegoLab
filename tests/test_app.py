@@ -74,6 +74,13 @@ def test_hide_produces_a_decodable_png(image):
     assert decode(load_image(io.BytesIO(png), stego=True), PASSPHRASE) == "வணக்கம் from the app"
 
 
+@pytest.mark.parametrize("shape", [(20, 3000), (3000, 12), (8, 200), (200, 9, 3)])
+def test_hide_works_for_thin_images(shape):
+    image = np.random.default_rng(0).integers(0, 256, shape, dtype=np.uint8)
+    app = hide(launch("cover", to_png(image)), "thin")
+    assert "Message hidden" in text(app.success) and not app.error
+
+
 def test_hide_reports_problems():
     image = to_png(scene((64, 64)))
     assert "do not match" in text(hide(launch("cover", image), "hi", repeated="other").error)

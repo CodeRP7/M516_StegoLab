@@ -52,6 +52,12 @@ def test_lsb_embedding_matches_expected_error(rate):
     assert measured["mse"] == measured["changed"]  # every change is exactly one level
 
 
+def test_ssim_is_undefined_below_its_window_size():
+    small = compare(noise((8, 200)), make_stego(noise((8, 200)), 1, 1.0))
+    assert np.isnan(small["ssim"]) and small["mse"] > 0
+    assert ssim(noise((11, 11)), noise((11, 11))) == 1
+
+
 def test_mismatched_inputs_are_rejected():
     for other in (noise((32, 32)), noise().astype(float)):
         for metric in (mse, psnr, ssim):

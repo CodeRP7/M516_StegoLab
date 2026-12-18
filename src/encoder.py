@@ -63,7 +63,8 @@ def load_image(source: str | Path | BinaryIO, *, stego: bool = False) -> np.ndar
             if not stego:  # bake in camera rotation, since metadata is not kept
                 image = ImageOps.exif_transpose(image)
             return np.array(image)
-    except (OSError, ValueError, Image.DecompressionBombError) as error:
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as error:
+        # Pillow raises SyntaxError for some damaged PNG files.
         reason = "not a recognised image" if isinstance(error, UnidentifiedImageError) else error
         raise InvalidImageError(f"Cannot read {name}: {reason}") from error
 
@@ -161,6 +162,8 @@ def main() -> int:
     parser.add_argument("output", type=Path, help="new stego image (.png, .bmp, .pgm or .ppm)")
     parser.add_argument("message")
     args = parser.parse_args()
+    # Windows may default to an encoding that cannot print every file name.
+    sys.stdout.reconfigure(encoding="utf-8")
     try:
         if args.output.exists():
             raise StegoLabError(f"{args.output} already exists; choose another name.")

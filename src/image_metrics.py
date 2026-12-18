@@ -6,6 +6,7 @@ import numpy as np
 from skimage.metrics import structural_similarity
 
 PEAK = 255.0  # largest value of an 8-bit sample
+SSIM_WINDOW = 11  # side of the Gaussian window, in pixels
 
 
 def _check_pair(cover: np.ndarray, stego: np.ndarray) -> None:
@@ -32,9 +33,12 @@ def ssim(cover: np.ndarray, stego: np.ndarray) -> float:
     """Structural similarity index. 1 means identical.
 
     Uses the settings of Wang et al. (2004): an 11 x 11 Gaussian window with
-    sigma 1.5, K1 = 0.01 and K2 = 0.03.
+    sigma 1.5, K1 = 0.01 and K2 = 0.03. Returns NaN if the image is smaller than
+    the window, where SSIM is not defined.
     """
     _check_pair(cover, stego)
+    if min(cover.shape[:2]) < SSIM_WINDOW:
+        return float("nan")
     return float(
         structural_similarity(
             cover, stego, data_range=PEAK, gaussian_weights=True, sigma=1.5,

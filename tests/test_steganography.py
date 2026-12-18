@@ -146,6 +146,43 @@ def test_unsupported_files_are_rejected(tmp_path):
             load_image(tmp_path / name)
 
 
+def test_corrupted_files_give_a_clear_error():
+    """Pillow reports damage with several exception types, including SyntaxError."""
+    good = to_png(noise((64, 64, 3)))
+    rng = np.random.default_rng(1)
+    for _ in range(3000):
+        damaged = bytearray(good)
+        for position in rng.integers(0, 300, rng.integers(1, 8)):
+            damaged[position] = rng.integers(256)
+        try:
+            load_image(io.BytesIO(bytes(damaged)), stego=True)
+        except InvalidImageError:
+            pass
+
+
+def test_encoder_command_accepts_any_file_name(tmp_path):
+    save_stego(noise(), tmp_path / "cover.png")
+    script = (
+        "import getpass, sys; from src import encoder; "
+        "getpass.getpass = lambda prompt: 'x'; sys.exit(encoder.main())"
+    )
+    output = tmp_path / "படம்.png"
+    result = subprocess.run(
+        [sys.executable, "-c", script, str(tmp_path / "cover.png"), str(output), "hi"],
+        capture_output=True, cwd=config.PROJECT_ROOT, env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+    )
+    assert result.returncode == 0, result.stderr.decode(errors="replace")
+    assert decode(load_image(output, stego=True), "x") == "hi"
+
+
+def test_empty_data_folder_setting_uses_the_default():
+    result = subprocess.run(
+        [sys.executable, "-c", "from src import config; print(config.DATA_DIR == config.PROJECT_ROOT / 'data')"],
+        capture_output=True, text=True, cwd=config.PROJECT_ROOT, env={**os.environ, "STEGOLAB_DATA_DIR": ""},
+    )
+    assert result.stdout.strip() == "True"
+
+
 def test_decoder_command_prints_any_language(tmp_path):
     """Runs a real process whose default output encoding cannot represent Tamil."""
     save_stego(encode(noise(), "வணக்கம் 🔐", PASSPHRASE), tmp_path / "stego.png")

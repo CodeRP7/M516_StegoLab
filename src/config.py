@@ -18,7 +18,7 @@ MODELS_DIR = PROJECT_ROOT / "models"
 RESULTS_DIR = PROJECT_ROOT / "results"
 FIGURES_DIR = RESULTS_DIR / "figures"
 
-DATA_DIR = Path(os.environ.get("STEGOLAB_DATA_DIR", PROJECT_ROOT / "data"))
+DATA_DIR = Path(os.environ.get("STEGOLAB_DATA_DIR") or PROJECT_ROOT / "data")
 ARCHIVE_PATH = DATA_DIR / "download" / "BOSSbase_1.01.zip"
 COVER_DIR = DATA_DIR / "cover"
 
