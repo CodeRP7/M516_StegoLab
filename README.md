@@ -2,6 +2,8 @@
 
 An image steganography and machine-learning steganalysis platform. It hides encrypted messages in images with least significant bit (LSB) embedding, then measures how well classifiers can detect them.
 
+**[Watch the video demo](https://youtu.be/c-YNqzgNJSE)** (5 minutes)
+
 ## Key results
 
 Measured on a fixed 2,000-photo subset of BOSSBase 1.01: 1,200 for training, 400 for validation and 400 held out for the final test. Detection results are from those 400 unseen test covers and their stego versions.
